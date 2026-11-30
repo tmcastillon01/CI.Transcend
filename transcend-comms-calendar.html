@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Output 04 · TRANSCEND Communications &amp; Mobilization Calendar – Timothy Castillon</title>
+  <meta name="description" content="Sample one-year communications and community mobilization calendar for the TRANSCEND project, prepared for the Communications and Knowledge Management Officer application." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── PORTFOLIO DESIGN TOKENS (100% COORDINATED) ──────────── */
+    :root {
+      --ink:     #0b1420;
+      --fog:     #f4f2ee;
+      --white:   #ffffff;
+      --sage:    #002147;
+      --sage-lt: #e9edf3;
+      --gold:    #ab7d2c;
+      --gold-lt: #e2c68c;
+      --muted:   #656b76;
+      --border:  #e1ddd4;
+      --radius:  8px;
+      --nav-h:   64px;
+    }
+
+    /* ─── RESET & BASE ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      background: var(--fog);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ─── FIXED PORTFOLIO NAVBAR ─────────────────────────────── */
+    .portfolio-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 3vw;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      white-space: nowrap;
+    }
+    .nav-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      flex-shrink: 0;
+      background: var(--sage);
+      color: var(--white);
+      border-radius: 9px;
+      box-shadow: 0 3px 0 var(--gold);
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .nav-center-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: var(--sage-lt);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .nav-cta {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--sage);
+      border-radius: var(--radius);
+      color: var(--sage);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--sage);
+      color: var(--white);
+    }
+    @media (max-width: 820px) {
+      .nav-center-badge { display: none; }
+      .nav-logo span:last-child { display: none; }
+    }
+
+    /* ─── MAIN SPLIT LAYOUT ──────────────────────────────────── */
+    .split-shell {
+      padding-top: var(--nav-h);
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      flex: 1;
+      min-height: 100vh;
+    }
+    @media (max-width: 1060px) {
+      .split-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ─── LEFT CONTEXT SIDEBAR ───────────────────────────────── */
+    .context-sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 2rem 1.75rem 2.5rem;
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    @media (max-width: 1060px) {
+      .context-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+    .sidebar-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .sidebar-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      line-height: 1.18;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .disclaimer-box {
+      background: var(--sage-lt);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .disclaimer-box strong {
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .sidebar-copy {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .sidebar-card-note {
+      background: var(--fog);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .sidebar-card-note-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.35rem;
+      display: block;
+      font-weight: 700;
+    }
+    .sample-quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+    .sample-jump-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.78rem;
+      color: var(--sage);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .sample-jump-btn:hover {
+      background: var(--sage);
+      color: var(--white);
+      border-color: var(--sage);
+    }
+
+    /* Pillar Filter Group */
+    .filter-section {
+      border-top: 1px solid var(--border);
+      padding-top: 1.1rem;
+    }
+    .filter-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill-btn {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .pill-btn:hover {
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--sage);
+    }
+    .pill-all { background: var(--white); color: var(--ink); }
+
+    /* ─── RIGHT WORKSPACE ────────────────────────────────────── */
+    .workspace-area {
+      background: var(--fog);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      position: relative;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Subtle Diagonal Deterrence Watermark */
+    .watermark-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+      opacity: 0.032;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: space-around;
+      justify-content: space-around;
+      gap: 4rem;
+      transform: rotate(-18deg) scale(1.2);
+    }
+    .watermark-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      white-space: nowrap;
+    }
+
+    /* Workspace Toolbar */
+    .workspace-toolbar {
+      background: var(--sage);
+      color: var(--white);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+      z-index: 20;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .workspace-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .applicant-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      border: 1px solid rgba(226, 198, 140, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .view-btn {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.38rem 0.85rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .view-btn.active {
+      background: var(--white);
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* ─── BOARD VIEW (TRELLO-STYLE COLUMNS) ─────────────────── */
+    .board-container {
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      overflow-x: auto;
+      flex: 1;
+      position: relative;
+      z-index: 20;
+    }
+    .board-container::-webkit-scrollbar { height: 10px; }
+    .board-container::-webkit-scrollbar-track { background: rgba(0, 33, 71, 0.07); border-radius: 6px; }
+    .board-container::-webkit-scrollbar-thumb { background: rgba(0, 33, 71, 0.26); border-radius: 6px; }
+
+    .trello-list {
+      width: 288px;
+      flex-shrink: 0;
+      background: var(--sage-lt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 165px);
+    }
+    @media (max-width: 1060px) {
+      .trello-list { max-height: 620px; }
+    }
+    .list-header {
+      padding: 0.85rem 1rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .list-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--sage);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+    .list-cards {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+    }
+    .list-cards::-webkit-scrollbar { width: 5px; }
+    .list-cards::-webkit-scrollbar-thumb { background: rgba(0, 33, 71, 0.2); border-radius: 4px; }
+
+    /* Trello Card */
+    .t-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: 0 2px 6px rgba(11, 20, 32, 0.05);
+    }
+    .t-card.is-sample {
+      border-top: 3px solid var(--gold);
+      background: linear-gradient(to bottom, rgba(226, 198, 140, 0.14), var(--white) 42%);
+    }
+    .t-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 33, 71, 0.12);
+      border-color: var(--gold);
+    }
+    .t-card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .t-pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.48rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .pill-comm{background:#2F6B4F;color:#fff;border-color:#2F6B4F}
+    .t-pill-comm{background:#2F6B4F;color:#fff}
+    .pill-adv{background:var(--sage);color:#fff;border-color:var(--sage)}
+    .t-pill-adv{background:var(--sage);color:#fff}
+    .pill-media{background:var(--gold);color:#fff;border-color:var(--gold)}
+    .t-pill-media{background:var(--gold);color:#fff}
+    .pill-know{background:var(--sage-lt);color:var(--sage);border-color:var(--sage)}
+    .t-pill-know{background:var(--sage-lt);color:var(--sage);border:1px solid rgba(0,33,71,.2)}
+    .pill-risk{background:#B8332A;color:#fff;border-color:#B8332A}
+    .t-pill-risk{background:#B8332A;color:#fff}
+    .t-pill-sample { background: var(--ink); color: var(--gold-lt); }
+
+    .t-card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      line-height: 1.28;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .t-card-excerpt {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .t-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--fog);
+      margin-top: 0.15rem;
+    }
+    .t-date-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .t-date-scheduled {
+      background: var(--sage-lt);
+      color: var(--sage);
+    }
+    .t-date-approved {
+      background: var(--gold-lt);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .t-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .t-attach-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+    .t-avatar {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold);
+    }
+
+    /* ─── CALENDAR VIEW ──────────────────────────────────────── */
+    .calendar-container {
+      padding: 1.5rem;
+      display: none;
+      flex-direction: column;
+      gap: 1.1rem;
+      position: relative;
+      z-index: 20;
+    }
+    .calendar-container.active {
+      display: flex;
+    }
+    .cal-header-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .cal-month-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cal-select {
+      background: var(--fog);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .cal-grid-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+      background: var(--sage-lt);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-weekday {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      text-align: center;
+      padding: 0.6rem 0.25rem;
+      font-weight: 700;
+    }
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+    }
+    .cal-cell {
+      min-height: 112px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      background: var(--white);
+    }
+    .cal-cell:nth-child(7n) { border-right: none; }
+    .cal-cell.is-empty { background: var(--fog); opacity: 0.6; }
+    .cal-day-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .cal-cell.has-event .cal-day-num {
+      color: var(--sage);
+      font-weight: 700;
+    }
+    .cal-event-chip {
+      width: 100%;
+      text-align: left;
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      border-left: 3px solid var(--gold);
+      border-radius: 5px;
+      padding: 0.38rem 0.5rem;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cal-event-chip.is-sample {
+      background: var(--gold);
+      color: var(--white);
+      border-left-color: var(--sage);
+    }
+    .cal-event-chip:hover {
+      background: var(--ink);
+    }
+
+    /* ─── GPC-STYLE TRELLO CARD MODAL ────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(11, 20, 32, 0.68);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 920px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 65px rgba(11, 20, 32, 0.38);
+      margin: auto;
+    }
+
+    /* Top Cover Header (Matches GPC Screenshot) */
+    .modal-cover {
+      position: relative;
+      height: 155px;
+      background: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--gold);
+      overflow: hidden;
+    }
+    .modal-cover-center {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(226, 198, 140, 0.3);
+      border-radius: var(--radius);
+      padding: 1rem 1.75rem;
+      text-align: center;
+      color: var(--white);
+      max-width: 420px;
+      z-index: 2;
+    }
+    .modal-cover-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 0.35rem;
+    }
+    .modal-cover-sub {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+    .modal-list-pill {
+      position: absolute;
+      top: 14px; left: 16px;
+      background: var(--white);
+      color: var(--sage);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 5px;
+      z-index: 3;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 14px; right: 16px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      border: none;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background 0.15s, color 0.15s;
+    }
+    .modal-close-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    /* Modal Two-Column Body */
+    .modal-body-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+    }
+    @media (max-width: 820px) {
+      .modal-body-grid { grid-template-columns: 1fr; }
+    }
+    .modal-main-col {
+      padding: 1.75rem 2rem;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+    .modal-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .status-check-circle {
+      margin-top: 0.35rem;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--sage);
+      background: var(--white);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .status-check-circle.approved {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .modal-title-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem;
+      line-height: 1.22;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .modal-sublist-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .modal-sublist-line span {
+      text-decoration: underline;
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    /* Metadata Row (Members, Due Date, Labels) */
+    .modal-meta-row {
+      padding-left: 2.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .meta-block-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--fog);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem 0.25rem 0.3rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .member-chip-circle {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .due-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--fog);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink);
+    }
+    .status-toggle-tag {
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+    }
+    .status-toggle-tag.scheduled {
+      background: var(--sage-lt);
+      color: var(--sage);
+    }
+    .status-toggle-tag.approved {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    /* Description & Copy Box */
+    .modal-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .modal-section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .copy-sample-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      padding: 0.38rem 0.75rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-sample-btn:hover {
+      background: var(--gold);
+    }
+    .modal-desc-wrap {
+      padding-left: 2.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .modal-textarea {
+      width: 100%;
+      min-height: 130px;
+      background: var(--fog);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--ink);
+      resize: vertical;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .modal-textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: var(--white);
+    }
+    .coord-callout {
+      background: var(--sage-lt);
+      border-left: 3px solid var(--sage);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.78rem;
+      color: var(--sage);
+      line-height: 1.5;
+    }
+
+    /* Attachments */
+    .attachments-grid {
+      padding-left: 2.1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+    }
+    .attachment-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--fog);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+    }
+    .att-badge {
+      background: var(--sage);
+      color: var(--gold-lt);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.45rem 0.55rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .att-info {
+      min-width: 0;
+    }
+    .att-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .att-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Right Activity Column */
+    .modal-side-col {
+      background: var(--fog);
+      border-left: 1px solid var(--border);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    @media (max-width: 820px) {
+      .modal-side-col {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+    .activity-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.08rem;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .comment-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.6rem;
+    }
+    .comment-input {
+      width: 100%;
+      border: none;
+      font-size: 0.8rem;
+      color: var(--ink);
+      resize: none;
+      outline: none;
+      background: transparent;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .comment-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.4rem;
+    }
+    .comment-save-btn {
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .comment-save-btn:hover {
+      background: var(--gold);
+    }
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .act-avatar {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .act-bubble {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      margin-top: 0.25rem;
+      color: var(--ink);
+    }
+    .act-time {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 300;
+      background: var(--sage);
+      color: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      box-shadow: 0 12px 28px rgba(11, 20, 32, 0.25);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--sage);
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      padding: 1.5rem 5vw;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 20;
+    }
+    footer span { color: var(--gold); }
+  
+/* ── BRAND v2: open sidebar ── */
+.context-sidebar{background:var(--fog);border-top:0;border-right:1px solid var(--border);box-shadow:none}
+.context-sidebar .sidebar-card-note,.context-sidebar [class*="card"]{background:none;box-shadow:none}
+.sidebar-title{font-family:'DM Serif Display',serif;font-weight:400}
+.sidebar-card-note{border:0;border-left:3px solid var(--gold);border-radius:0;padding:.1rem 0 .1rem .8rem}
+.nav-center-badge{background:none;border:0;padding:0;color:var(--gold)}
+.context-sidebar{border:0!important;border-right:1px solid var(--border)!important;border-radius:0!important;margin:0!important;box-shadow:none!important;background:var(--fog)!important}
+.sidebar-card-note,.sidebar-disc,.sidebar-more{border:0!important;border-top:1px solid var(--border)!important;border-radius:0!important;background:none!important;padding-left:0!important;padding-right:0!important}
+</style>
+
+<style id="tcx-process-css">
+  .tcx { background:#f4f2ee; color:#0b1420; font-family:'Inter',system-ui,sans-serif; padding:3.5rem 5vw; border-top:1px solid #e1ddd4; line-height:1.65; position:relative; z-index:1; width:100%; }
+  .tcx *, .tcx *::before, .tcx *::after { box-sizing:border-box; }
+  .tcx-wrap { max-width:1200px; margin:0 auto; display:grid; gap:1.5rem; grid-template-columns:1.35fr 1fr; align-items:start; }
+  @media (max-width:860px){ .tcx-wrap{ grid-template-columns:1fr; } }
+  .tcx-k { font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#ab7d2c; margin-bottom:.5rem; }
+  .tcx-note { background:#fff; border:1px solid #e1ddd4; border-top:3px solid #ab7d2c; border-radius:8px; padding:1.6rem 1.7rem; }
+  .tcx-note h2 { font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:1.5rem; line-height:1.25; margin-bottom:.9rem; color:#0b1420; }
+  .tcx-note ul { list-style:none; display:grid; gap:.75rem; }
+  .tcx-note li { position:relative; padding-left:1.4rem; font-size:.9rem; color:#3b434d; }
+  .tcx-note li::before { content:''; position:absolute; left:0; top:.6em; width:.5rem; height:.5rem; border-radius:50%; background:#ab7d2c; }
+  .tcx-disc { background:#002147; color:#fff; border-radius:12px; border-left:5px solid #ab7d2c; padding:1.6rem 1.7rem; box-shadow:0 16px 40px rgba(0,33,71,.18); }
+  .tcx-disc .tcx-k { color:#e2c68c; }
+  .tcx-disc p { font-size:.9rem; color:rgba(255,255,255,.88); }
+  .tcx-disc p + p { margin-top:.7rem; font-size:.82rem; color:rgba(255,255,255,.7); }
+
+/* ── BRAND v2: process note, open layout ── */
+.tcx{padding:2.4rem 5vw}
+.tcx .tcx-note{background:none!important;border:0!important;border-top:3px solid #ab7d2c!important;border-radius:0!important;box-shadow:none!important;padding:1.2rem 0 0!important}
+.tcx .tcx-disc{border-radius:0!important;box-shadow:none!important}
+</style>
+
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<style id="tcx-protect-css">
+  html, body { -webkit-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+  img { -webkit-user-drag: none; user-drag: none; }
+</style>
+<script id="tcx-protect-js">
+  /* Deterrence only. It stops casual saving and copying, not a determined person. */
+  (function () {
+    var msg = 'Application sample by Timothy Castillon. Source download is disabled.';
+    function toast() {
+      var t = document.getElementById('tcxToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'tcxToast'; t.setAttribute('role', 'status');
+        t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#002147;color:#fff;font:500 13px/1.4 Inter,system-ui,sans-serif;padding:10px 16px;border-radius:8px;border-bottom:3px solid #ab7d2c;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = '0'; }, 2200);
+    }
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); toast(); });
+    document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      var mod = e.ctrlKey || e.metaKey;
+      var block =
+        e.key === 'F12' ||
+        (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||   /* DevTools */
+        (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c' || k === 'u')) || /* Mac DevTools / source (Option changes the key on some layouts) */
+        (mod && (k === 'u' || k === 's' || k === 'p'));                   /* view source, save, print */
+      if (block) { e.preventDefault(); toast(); }
+    });
+  })();
+</script>
+
+
+<style id="tc-compact-board">
+  /* Compact layout: a contained board instead of a full-screen app */
+  :root { --board-h: min(600px, calc(100vh - 150px)); }
+  .split-shell { max-width: 1320px; margin: 0 auto; width: 100%; min-height: 0; align-items: start; gap: 1.5rem;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); padding: calc(var(--nav-h) + 1.5rem) 1.5rem 2.5rem; }
+  .context-sidebar { position: static; height: auto; overflow: visible; border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 12px; }
+  .workspace-area { position: sticky; top: calc(var(--nav-h) + 1rem); height: var(--board-h); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 14px 36px rgba(0,33,71,.12); }
+  .board-container { padding: 1rem; overflow: auto; min-height: 0; align-items: stretch; }
+  .trello-list { width: 260px; max-height: none; }
+  .workspace-toolbar { padding: .7rem 1rem; }
+  .workspace-heading { font-size: 1.1rem; }
+  @media (max-width: 1060px) {
+    .split-shell { grid-template-columns: 1fr; padding: calc(var(--nav-h) + 1rem) 1rem 2rem; }
+    .workspace-area { position: relative; top: 0; height: min(560px, 75vh); }
+    .context-sidebar { border-right: 1px solid var(--border); }
+    .trello-list { width: 240px; }
+  }
+  @media (max-width: 560px) {
+    .split-shell { padding-left: .6rem; padding-right: .6rem; gap: 1rem; }
+    .workspace-area { height: min(520px, 78vh); border-radius: 10px; }
+    .trello-list { width: 82vw; }
+  }
+</style>
+
+<style id="tc-sidebar-short">
+  .context-sidebar{gap:.9rem;padding:1.4rem 1.4rem 1.5rem}
+  .context-sidebar .sidebar-title{font-size:1.5rem}
+  .context-sidebar .sidebar-copy{font-size:.92rem;line-height:1.5;color:var(--ink)}
+  .context-sidebar .sidebar-card-note{padding:.75rem .85rem}
+  .context-sidebar .sample-quick-links{margin-top:.35rem}
+  .sidebar-more{border:1px solid var(--border);border-radius:var(--radius);background:var(--fog);font-size:.85rem;line-height:1.5;color:var(--ink)}
+  .sidebar-more summary{cursor:pointer;padding:.65rem .85rem;min-height:44px;display:flex;align-items:center;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--sage)}
+  .sidebar-more p{padding:0 .85rem .75rem}
+  .sidebar-disc{font-size:.78rem;line-height:1.45;color:var(--muted)}
+  .sidebar-disc strong{color:var(--sage);font-weight:600}
+</style>
+</head>
+<body>
+
+  <!-- FIXED PORTFOLIO NAVBAR -->
+  <nav class="portfolio-nav" aria-label="Primary navigation">
+    <a class="nav-logo" href="../index.html" aria-label="Timothy Castillon – main portfolio">
+      <span class="nav-mark" aria-hidden="true">TC</span>
+      <span>Timothy Castillon</span>
+    </a>
+    <span class="nav-center-badge">Output 04 · Communications &amp; Mobilization Calendar</span>
+    <a class="nav-cta" href="transcend-comms.html">← Back to Sample Work</a>
+  </nav>
+
+  <!-- TWO-COLUMN SPLIT SHELL -->
+  <div class="split-shell">
+
+    <!-- LEFT CONTEXT SIDEBAR -->
+    <aside class="context-sidebar" aria-label="Calendar overview and editorial notes">
+      <div>
+        <p class="sidebar-eyebrow">Output 04 · Calendar</p>
+        <h1 class="sidebar-title">TRANSCEND Communications &amp; Community Mobilization Calendar</h1>
+      </div>
+
+      <p class="sidebar-copy">
+        A one-year plan for 2027 plus milestones to 2029. It links <strong>community workshops</strong>, <strong>advocacy moments</strong>, <strong>newsletters</strong> and <strong>risk workflows</strong> to the days people already pay attention to.
+      </p>
+
+      <div class="filter-section">
+        <span class="filter-label">Filter by pillar</span>
+        <div class="filter-pills">
+          <button type="button" class="pill-btn pill-all active" data-filter="all" onclick="setFilter('all')">All Cards</button>
+          <button type="button" class="pill-btn pill-comm" data-filter="comm" onclick="setFilter('comm')">Community</button>
+          <button type="button" class="pill-btn pill-adv" data-filter="adv" onclick="setFilter('adv')">Advocacy</button>
+          <button type="button" class="pill-btn pill-media" data-filter="media" onclick="setFilter('media')">Media &amp; Digital</button>
+          <button type="button" class="pill-btn pill-know" data-filter="know" onclick="setFilter('know')">Knowledge</button>
+          <button type="button" class="pill-btn pill-risk" data-filter="risk" onclick="setFilter('risk')">Risk &amp; Safeguards</button>
+        </div>
+      </div>
+
+      <div class="sidebar-card-note">
+        <span class="sidebar-card-note-label">Two full sample posts</span>
+        <div class="sample-quick-links">
+          <button type="button" class="sample-jump-btn" onclick="openCardModal('q2_idb')">
+            <span>01 · May 22: Biodiversity Day (TRANSCEND intro)</span>
+            <span>Open →</span>
+          </button>
+          <button type="button" class="sample-jump-btn" onclick="openCardModal('q3_mangrove')">
+            <span>02 · Jul 26: Mangrove Day</span>
+            <span>Open →</span>
+          </button>
+        </div>
+      </div>
+
+      <details class="sidebar-more">
+        <summary>Notes</summary>
+        <p><strong>Project dates are proposed (TBC).</strong> I have not seen the TRANSCEND work plan, so field events, Steering Committee and review dates are placeholders. International and national observance days are fixed dates.</p>
+        <p>Posts would be coordinated with the consortium partners and credit each one for the part it leads. Community content follows the consent and safeguards workflow.</p>
+      </details>
+
+      <p class="sidebar-disc"><strong>Applicant sample only.</strong> Not an official Conservation International, GIZ, IKI or TRANSCEND document.</p>
+    </aside>
+
+    <!-- RIGHT INTERACTIVE WORKSPACE -->
+    <main class="workspace-area" id="protectedWorkspace">
+
+      <!-- Faint Diagonal Deterrence Watermark -->
+      <div class="watermark-overlay" aria-hidden="true">
+        <span class="watermark-text">Timothy Castillon · TRANSCEND Application Sample</span>
+        <span class="watermark-text">Timothy Castillon · TRANSCEND Application Sample</span>
+        <span class="watermark-text">Timothy Castillon · TRANSCEND Application Sample</span>
+        <span class="watermark-text">Timothy Castillon · TRANSCEND Application Sample</span>
+        <span class="watermark-text">Timothy Castillon · TRANSCEND Application Sample</span>
+        <span class="watermark-text">Timothy Castillon · TRANSCEND Application Sample</span>
+      </div>
+
+      <!-- Workspace Header Bar -->
+      <div class="workspace-toolbar">
+        <div class="toolbar-left">
+          <h2 class="workspace-heading">Communications &amp; Mobilization Board</h2>
+          <span class="applicant-tag">© Timothy Castillon · Application Sample</span>
+        </div>
+
+        <div class="view-toggle" role="tablist" aria-label="Workspace view switcher">
+          <button type="button" id="btnBoardView" class="view-btn active" onclick="switchView('board')">Board View</button>
+          <button type="button" id="btnCalendarView" class="view-btn" onclick="switchView('calendar')">Calendar View</button>
+        </div>
+      </div>
+
+      <!-- BOARD VIEW -->
+      <div id="boardContainer" class="board-container"></div>
+
+      <!-- CALENDAR VIEW -->
+      <div id="calendarContainer" class="calendar-container">
+        <div class="cal-header-bar">
+          <div>
+            <h3 id="calMonthHeading" class="cal-month-heading">May 2027</h3>
+            <p style="font-size: 0.78rem; color: var(--muted);">Select any scheduled card on the grid to inspect sample copy or placeholder notes.</p>
+          </div>
+          <div class="cal-controls">
+            <label for="calMonthSelect" style="font-family: 'Space Mono', monospace; font-size: 0.7rem; text-transform: uppercase; color: var(--muted);">Month:</label>
+            <select id="calMonthSelect" class="cal-select" onchange="renderCalendar()">
+              <option value="2027-01">January 2027</option>
+              <option value="2027-02">February 2027</option>
+              <option value="2027-03">March 2027</option>
+              <option value="2027-04">April 2027</option>
+              <option value="2027-05" selected>May 2027 (Sample Post 01)</option>
+              <option value="2027-06">June 2027</option>
+              <option value="2027-07">July 2027 (Sample Post 02)</option>
+              <option value="2027-08">August 2027</option>
+              <option value="2027-09">September 2027</option>
+              <option value="2027-10">October 2027</option>
+              <option value="2027-11">November 2027 (COP32)</option>
+              <option value="2027-12">December 2027</option>
+              <option value="2028-06">June 2028</option>
+              <option value="2028-10">October 2028</option>
+              <option value="2029-09">September 2029</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cal-grid-wrap">
+          <div class="cal-weekdays">
+            <div class="cal-weekday">Mon</div>
+            <div class="cal-weekday">Tue</div>
+            <div class="cal-weekday">Wed</div>
+            <div class="cal-weekday">Thu</div>
+            <div class="cal-weekday">Fri</div>
+            <div class="cal-weekday">Sat</div>
+            <div class="cal-weekday">Sun</div>
+          </div>
+          <div id="calDaysGrid" class="cal-days-grid"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GPC-STYLE TRELLO CARD MODAL -->
+  <div id="cardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeCardModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+
+      <!-- Cover Header -->
+      <div class="modal-cover">
+        <span id="modalListPill" class="modal-list-pill">Q1 · Jan – Mar</span>
+        <div class="modal-cover-center">
+          <div id="modalCoverEyebrow" class="modal-cover-eyebrow">TRANSCEND · Sample</div>
+          <div id="modalCoverSub" class="modal-cover-sub">Editorial &amp; Social Media Card</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeCardModal()" aria-label="Close card modal">&times;</button>
+      </div>
+
+      <!-- Two-Column Trello Body -->
+      <div class="modal-body-grid">
+
+        <!-- Left Main Column -->
+        <div class="modal-main-col">
+          <div class="modal-title-row">
+            <button type="button" id="modalStatusCircle" class="status-check-circle" onclick="toggleCardStatus()" title="Toggle Scheduled / Approved status" aria-label="Toggle status">✓</button>
+            <div>
+              <h2 id="modalTitle" class="modal-title-text">Card Title</h2>
+              <p class="modal-sublist-line">in list <span id="modalSublistText">Q1 · Jan – Mar</span></p>
+            </div>
+          </div>
+
+          <!-- Members, Due Date & Labels -->
+          <div class="modal-meta-row">
+            <div>
+              <div class="meta-block-label">Owner</div>
+              <div class="member-chip">
+                <span class="member-chip-circle">TC</span>
+                <span>Timothy Castillon (Applicant)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="meta-block-label">Target Date &amp; Status</div>
+              <div class="due-date-pill">
+                <span id="modalDateDisplay">Mar 21, 2027</span>
+                <button type="button" id="modalStatusTag" class="status-toggle-tag scheduled" onclick="toggleCardStatus()">Scheduled</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description / Post Copy -->
+          <div>
+            <div class="modal-section-head">
+              <h3 class="modal-section-title">Description &amp; Post Copy</h3>
+              <button type="button" id="btnCopySample" class="copy-sample-btn" onclick="copySampleText()">Copy Sample Text</button>
+            </div>
+            <div class="modal-desc-wrap">
+              <textarea id="modalTextarea" class="modal-textarea" oninput="updateCardCopy(this.value)"></textarea>
+              <div class="coord-callout">
+                <strong>Coordination Note:</strong> Final copy, images and timing would be cleared with the project lead, the partners credited and, for community content, with the community’s consent, before anything is published.</div>
+            </div>
+          </div>
+
+          <!-- Attachments -->
+          <div>
+            <div class="modal-section-head">
+              <h3 class="modal-section-title">Planned Assets &amp; Attachments</h3>
+            </div>
+            <div id="modalAttachments" class="attachments-grid"></div>
+          </div>
+        </div>
+
+        <!-- Right Activity Column -->
+        <div class="modal-side-col">
+          <h4 class="activity-heading">Comments and activity</h4>
+
+          <div class="comment-box">
+            <textarea id="newCommentInput" class="comment-input" rows="2" placeholder="Add a review note or comment..."></textarea>
+            <div class="comment-actions">
+              <button type="button" class="comment-save-btn" onclick="addComment()">Save</button>
+            </div>
+          </div>
+
+          <div id="modalActivityList" class="activity-list"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">Sample post copy copied to clipboard.</div>
+
+
+<section class="tcx" aria-labelledby="tcxHeading"><div class="tcx-wrap"><div class="tcx-note"><p class="tcx-k">Process note</p><h2 id="tcxHeading">How I built this</h2><ul>
+<li>The calendar is built around people’s time. Field workshops, advocacy moments and newsletters sit next to the national and international days that audiences already notice.</li>
+<li>Dates for observance days are fixed. Dates for project events are placeholders, because I have not seen the TRANSCEND work plan. They are labelled as such.</li>
+<li>Risk and safeguards have their own pillar. Consent, Indigenous protocols, children’s images and sensitive questions are handled by workflows, not left to individual judgement on the day.</li>
+<li>Each card names what has to be cleared and by whom. Two cards are complete sample posts (22 May and 26 July).</li>
+<li>Nothing here has been reviewed by TRANSCEND or its partners.</li></ul></div>
+<aside class="tcx-disc" role="note" aria-label="Disclaimer"><p class="tcx-k">Disclaimer</p><p>Prepared as a <strong>sample for a job application</strong> to Conservation International Philippines (Communications &amp; Knowledge Management Officer, TRANSCEND Project). It is independent work by Timothy Castillon.</p><p>It is not an official Conservation International, GIZ, IKI or TRANSCEND product, and none of those organisations has reviewed or endorsed it. Their names are used only to identify the project and its public sources.</p></aside></div></section>
+
+  <footer>
+    <p>© 2026 <span>Timothy Earl Mateo Castillon</span> · Sample work prepared for the TRANSCEND Communications &amp; Knowledge Management Officer application.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. LISTS, PILLARS & EDITORIAL DATA
+    // =========================================================================
+    const LISTS = [{"id": "sops", "title": "Workflows & Risk"}, {"id": "q1", "title": "Q1 \u00b7 Jan \u2013 Mar 2027"}, {"id": "q2", "title": "Q2 \u00b7 Apr \u2013 Jun 2027"}, {"id": "q3", "title": "Q3 \u00b7 Jul \u2013 Sep 2027"}, {"id": "q4", "title": "Q4 \u00b7 Oct \u2013 Dec 2027"}, {"id": "h28", "title": "2028\u201329 Milestones"}];
+    const PILLARS = {"comm": {"label": "Community", "cls": "t-pill-comm"}, "adv": {"label": "Advocacy", "cls": "t-pill-adv"}, "media": {"label": "Media & Digital", "cls": "t-pill-media"}, "know": {"label": "Knowledge", "cls": "t-pill-know"}, "risk": {"label": "Risk & Safeguards", "cls": "t-pill-risk"}};
+    const CARDS = [{"id": "sop_approval", "listId": "sops", "title": "Approval chain for every public post", "date": "", "dateLabel": "Every post", "status": "Approved", "pillars": ["risk", "know"], "isSample": false, "coverTag": "Workflow", "description": "[Workflow]\n\nDraft (comms officer) → technical check (advisor or M&E, for any number or claim) → gender and safeguards check → partner credit check → project lead sign-off → publish → log in the repository.\n\nTarget: routine posts cleared in 2 working days; anything on policy or a sensitive issue in 5.", "attachments": [{"badge": "DOC", "name": "Approval_Chain_One_Page.pdf", "meta": "Workflow template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Workflows & Risk", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "sop_consent", "listId": "sops", "title": "Consent and safeguards check: photos, quotes, Indigenous communities, children", "date": "", "dateLabel": "Before any field content", "status": "Approved", "pillars": ["risk", "comm"], "isSample": false, "coverTag": "Safeguards", "description": "[Workflow]\n\nBefore any community content is used: written consent for photos, video and quotes; guardian permission for children; the right protocol and the right people to approach for Indigenous communities (free, prior and informed consent); no exact locations that could put a community at risk. Keep every form with the asset in the repository.", "attachments": [{"badge": "FORM", "name": "Consent_Form_EN_FIL.docx", "meta": "Bilingual template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Workflows & Risk", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "sop_risk", "listId": "sops", "title": "Risk and issue response: acknowledge in 2 hours, answer in 24", "date": "", "dateLabel": "When something goes wrong", "status": "Approved", "pillars": ["risk", "media"], "isSample": false, "coverTag": "Risk workflow", "description": "[Workflow]\n\n1. Acknowledge the inquiry or comment within 2 hours.\n2. Check the facts with the project lead and the partner concerned.\n3. Use the holding statement if the facts are not ready.\n4. Reply once, in one voice, with a named spokesperson.\n5. Log what happened and what we learned.\n\nSensitive topics (land, ancestral domain, carbon markets, funding) always go to the project lead first.", "attachments": [{"badge": "DOC", "name": "Holding_Statement_and_QA.docx", "meta": "Protocol template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Workflows & Risk", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "sop_partner", "listId": "sops", "title": "Consortium calendar sync and T-14 joint moments", "date": "", "dateLabel": "Monthly", "status": "Scheduled", "pillars": ["media", "adv"], "isSample": false, "coverTag": "Coordination", "description": "[Workflow]\n\nMonthly 30-minute call with communications contacts of the consortium partners to share the next 60 days. For joint moments (launches, awards, advocacy events) agree messages, credits and graphics 14 days ahead. Each partner is credited for the part it leads.", "attachments": [{"badge": "XLS", "name": "Shared_Comms_Calendar.xlsx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Workflows & Risk", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "sop_field", "listId": "sops", "title": "Field communications checklist before a site visit", "date": "", "dateLabel": "Before each field visit", "status": "Scheduled", "pillars": ["comm", "risk"], "isSample": false, "coverTag": "Field checklist", "description": "[Workflow]\n\nTwo weeks before: confirm the purpose, the LGU and community contacts, language and consent forms. One week before: brief the team on photo rules and who speaks. On the day: sign-in sheet with sex and Indigenous identity fields, photos only with consent. Within 3 days: debrief note to M&E and the repository.", "attachments": [{"badge": "DOC", "name": "Field_Visit_Checklist.pdf", "meta": "Checklist"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Workflows & Risk", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "sop_news", "listId": "sops", "title": "Newsletter cycle: four issues a year", "date": "", "dateLabel": "Quarterly", "status": "Approved", "pillars": ["know"], "isSample": false, "coverTag": "Newsletter", "description": "[Workflow]\n\nWeek 1: call for content from the site teams and partners. Week 2: pick stories and one lesson learned from the repository. Week 3: draft and review. Week 4: clear and send, then post a summary on social channels. Each issue has one field story, one policy update and one how-to.", "attachments": [{"badge": "DOC", "name": "Newsletter_Template.docx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Workflows & Risk", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_psc", "listId": "q1", "title": "Project Steering Committee: annual meeting", "date": "2027-01-14", "dateLabel": "Jan 14, 2027", "status": "Scheduled", "pillars": ["adv", "know"], "isSample": false, "coverTag": "Advocacy moment", "description": "[Proposed date · to be confirmed]\n\nThe first Project Steering Committee met on 14 January 2025, co-chaired by the Climate Change Commission and DENR. Plan communications for the next annual meeting: a one-page summary for partners, a short post, and a note for the repository.", "attachments": [{"badge": "DOC", "name": "PSC_Summary_Template.docx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_kick", "listId": "q1", "title": "Year plan sign-off with the project team", "date": "2027-01-25", "dateLabel": "Jan 25, 2027", "status": "Scheduled", "pillars": ["know", "media"], "isSample": false, "coverTag": "Planning", "description": "[Internal]\n\nWalk through this calendar with the project lead, M&E and technical advisors. Agree owners, approval lines and which events need a press release.", "attachments": [{"badge": "DOC", "name": "Comms_Plan_2027.pdf", "meta": "Plan"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_wet", "listId": "q1", "title": "World Wetlands Day: why mangroves and wetlands matter", "date": "2027-02-02", "dateLabel": "Feb 2, 2027", "status": "Scheduled", "pillars": ["media"], "isSample": false, "coverTag": "Social post", "description": "[Sample caption]\n\nWetlands and mangroves slow floods and storm waves, and many young fish start life there. Share one local example cleared with the marine partners.\n\n#TRANSCEND101 #WorldWetlandsDay", "attachments": [{"badge": "IMG", "name": "Card_Wetlands_4x5.png", "meta": "Template: explainer"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_cm1", "listId": "q1", "title": "Community mobilization workshop 1: ridge-to-reef session", "date": "2027-02-17", "dateLabel": "Feb 17, 2027", "status": "Scheduled", "pillars": ["comm", "know"], "isSample": false, "coverTag": "Field event", "description": "[Site to be confirmed with the project team]\n\nUse module M1 with community members and LGU staff. Record attendance by sex and Indigenous identity, photos only with consent. Within 3 days, an event report and one lesson learned go to the repository.", "attachments": [{"badge": "DOC", "name": "Event_Report_Template.docx", "meta": "Template"}, {"badge": "FORM", "name": "Consent_Form_EN_FIL.docx", "meta": "Consent"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_wild", "listId": "q1", "title": "World Wildlife Day post", "date": "2027-03-03", "dateLabel": "Mar 3, 2027", "status": "Scheduled", "pillars": ["media"], "isSample": false, "coverTag": "Social post", "description": "[Sample caption]\n\nOne species that depends on forests or reefs in a project landscape, with one line on what protects it. Species facts cleared by a technical advisor.", "attachments": [{"badge": "IMG", "name": "Card_Wildlife_4x5.png", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_women", "listId": "q1", "title": "Women’s Month: women in forest and coastal stewardship", "date": "2027-03-08", "dateLabel": "Mar 8, 2027", "status": "Scheduled", "pillars": ["comm", "media", "adv"], "isSample": false, "coverTag": "Gender spotlight", "description": "[Sample caption]\n\nAn interview with a woman leader in a farming, forest or fisherfolk group, with her written consent. Pair with one sex-disaggregated figure from M&E.\n\nGender is a cross-cutting commitment of the project and of the NDC.", "attachments": [{"badge": "DOC", "name": "Interview_Guide.docx", "meta": "Guide"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_water", "listId": "q1", "title": "World Water Day: the river connects the ridge to the sea", "date": "2027-03-22", "dateLabel": "Mar 22, 2027", "status": "Scheduled", "pillars": ["media", "adv"], "isSample": false, "coverTag": "Social post", "description": "[Sample caption]\n\nA short explainer for LGUs: planning across boundaries, with a pointer to the policy briefing deck.\n\n#TRANSCEND101 #WorldWaterDay", "attachments": [{"badge": "IMG", "name": "Card_Water_4x5.png", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q1_news", "listId": "q1", "title": "Newsletter issue 1", "date": "2027-03-25", "dateLabel": "Mar 25, 2027", "status": "Scheduled", "pillars": ["know"], "isSample": false, "coverTag": "Newsletter", "description": "[Newsletter]\n\nWhat is TRANSCEND (for new readers), one field story from the first workshop, one policy update, one how-to from the toolkit.", "attachments": [{"badge": "DOC", "name": "Newsletter_Issue1.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q1 · Jan – Mar 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_cm2", "listId": "q2", "title": "Community mobilization workshop 2", "date": "2027-04-14", "dateLabel": "Apr 14, 2027", "status": "Scheduled", "pillars": ["comm", "know"], "isSample": false, "coverTag": "Field event", "description": "[Site to be confirmed]\n\nSecond landscape. Use modules M2 and M5. Share lessons from workshop 1 before starting.", "attachments": [{"badge": "DOC", "name": "Event_Report_Template.docx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_earth", "listId": "q2", "title": "Earth Day: three things to ask your LGU", "date": "2027-04-22", "dateLabel": "Apr 22, 2027", "status": "Scheduled", "pillars": ["media"], "isSample": false, "coverTag": "Social post", "description": "[Sample caption]\n\n1. Is my barangay covered by a climate action plan? 2. Is there a plan for the forest and the coast? 3. How can I give input?", "attachments": [{"badge": "IMG", "name": "Card_EarthDay_4x5.png", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_lgu", "listId": "q2", "title": "LGU policy briefing: planning and environment offices", "date": "2027-05-12", "dateLabel": "May 12, 2027", "status": "Scheduled", "pillars": ["adv"], "isSample": false, "coverTag": "Advocacy moment", "description": "[Advocacy moment]\n\nUse the seven-slide briefing deck. Ask each LGU to name a focal person and share its plan review calendar. Follow up within 3 days with a one-page summary.", "attachments": [{"badge": "PPT", "name": "Policy_Briefing_Deck.pdf", "meta": "Output 02"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_idb", "listId": "q2", "title": "International Day for Biological Diversity: introducing TRANSCEND", "date": "2027-05-22", "dateLabel": "May 22, 2027", "status": "Scheduled", "pillars": ["media", "adv"], "isSample": true, "coverTag": "Complete sample post", "description": "Today is International Day for Biological Diversity.\n\nThe Philippines is one of the world’s most biodiverse countries. In Southern Luzon, Western Visayas and Northern Mindanao, TRANSCEND works with local governments and communities to look after forests, rivers, mangroves and reefs as one system.\n\n[Add one result that the project team has cleared.]\n\nWhat place or species near you would you most like to protect? Tell us below.\n\nIpagpatuloy natin ang pangangalaga, mula bundok hanggang bahura.\n\n#TRANSCEND101 #RidgeToReef #IDB2027\n\nImage: carousel card 1 (“One mountain, one river, one sea”). Alt text: A mountain, a river and a coral reef drawn as one slope.", "attachments": [{"badge": "IMG", "name": "Carousel_IDB_5cards.zip", "meta": "Output 03"}, {"badge": "DOC", "name": "Caption_EN_FIL.docx", "meta": "Caption"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_env", "listId": "q2", "title": "Philippine Environment Month: weekly carousel series starts", "date": "2027-06-01", "dateLabel": "Jun 1, 2027", "status": "Scheduled", "pillars": ["media", "comm"], "isSample": false, "coverTag": "Series", "description": "[Series]\n\nFour weekly carousels in June: forest, farm, river and coast. Each ends with one action. Post in Filipino and English; community-radio version for the same week.", "attachments": [{"badge": "IMG", "name": "Series_Plan.pdf", "meta": "Plan"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_ocean", "listId": "q2", "title": "World Oceans Day with the marine partners", "date": "2027-06-08", "dateLabel": "Jun 8, 2027", "status": "Scheduled", "pillars": ["media", "adv"], "isSample": false, "coverTag": "Joint moment", "description": "[Sample caption]\n\nA joint post with Rare and the Foundation for the Philippine Environment on marine protected areas. Agree the message and credits 14 days ahead.", "attachments": [{"badge": "DOC", "name": "Joint_Message_Sheet.docx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q2_news", "listId": "q2", "title": "Newsletter issue 2", "date": "2027-06-24", "dateLabel": "Jun 24, 2027", "status": "Scheduled", "pillars": ["know"], "isSample": false, "coverTag": "Newsletter", "description": "[Newsletter]\n\nFocus: what we heard in the first two workshops. Include one lesson learned and one short case study from the repository.", "attachments": [{"badge": "DOC", "name": "Newsletter_Issue2.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q2 · Apr – Jun 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q3_review", "listId": "q3", "title": "Mid-year learning review with M&E", "date": "2027-07-14", "dateLabel": "Jul 14, 2027", "status": "Scheduled", "pillars": ["know"], "isSample": false, "coverTag": "Learning", "description": "[Internal]\n\nReview lessons learned, case studies and milestones in the repository. Decide which products to publish and which need field verification.", "attachments": [{"badge": "XLS", "name": "Repository_Review.xlsx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q3 · Jul – Sep 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q3_mangrove", "listId": "q3", "title": "International Day for the Conservation of the Mangrove Ecosystem", "date": "2027-07-26", "dateLabel": "Jul 26, 2027", "status": "Scheduled", "pillars": ["media", "comm"], "isSample": true, "coverTag": "Complete sample post", "description": "Mangroves are the first line of defence on the coast.\n\nTheir roots slow waves and storm surge, and young fish and crabs grow up in their shelter. Looking after them protects homes and fishing livelihoods.\n\nMarine and fisheries work in TRANSCEND is led by Rare and the Foundation for the Philippine Environment, together with local governments and fisherfolk. [Add one cleared fact or photo with consent.]\n\nSino sa inyo ang may kuwento tungkol sa bakawan sa inyong lugar? Ibahagi sa comments.\n\n#TRANSCEND101 #MangroveDay #RidgeToReef\n\nCredit: [photographer]. Alt text: [describe the photo].", "attachments": [{"badge": "IMG", "name": "Mangrove_Day_Card.png", "meta": "Template"}, {"badge": "FORM", "name": "Photo_Consent.pdf", "meta": "Consent"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q3 · Jul – Sep 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q3_ip", "listId": "q3", "title": "International Day of the World’s Indigenous Peoples", "date": "2027-08-09", "dateLabel": "Aug 9, 2027", "status": "Scheduled", "pillars": ["adv", "comm", "media"], "isSample": false, "coverTag": "Advocacy moment", "description": "[Co-created with Indigenous partners]\n\nAsk the community what it wants to share and how. Messages and images are reviewed by community members before release. Nothing is posted about ancestral domain without agreement on protocol.", "attachments": [{"badge": "DOC", "name": "Review_Protocol.docx", "meta": "Protocol"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q3 · Jul – Sep 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q3_bio", "listId": "q3", "title": "Philippine Biodiversity Month: series starts", "date": "2027-09-01", "dateLabel": "Sep 1, 2027", "status": "Scheduled", "pillars": ["media"], "isSample": false, "coverTag": "Series", "description": "[Proposed · confirm month and theme with DENR-BMB]\n\nWeekly posts through September on species, habitats and what local people do to protect them.", "attachments": [{"badge": "IMG", "name": "Series_Plan.pdf", "meta": "Plan"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q3 · Jul – Sep 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q3_coast", "listId": "q3", "title": "International Coastal Cleanup Day: how trash travels from ridge to reef", "date": "2027-09-18", "dateLabel": "Sep 18, 2027", "status": "Scheduled", "pillars": ["media", "comm"], "isSample": false, "coverTag": "Social post", "description": "[Sample caption]\n\nA short explainer and a call to join a local cleanup organised by the LGU or a partner. Safety and waste handling guidance checked with the partner.", "attachments": [{"badge": "IMG", "name": "Card_Cleanup_4x5.png", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q3 · Jul – Sep 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q3_news", "listId": "q3", "title": "Newsletter issue 3", "date": "2027-09-23", "dateLabel": "Sep 23, 2027", "status": "Scheduled", "pillars": ["know"], "isSample": false, "coverTag": "Newsletter", "description": "[Newsletter]\n\nFocus: marine and coastal stories with the marine partners. Include a gender and inclusion update.", "attachments": [{"badge": "DOC", "name": "Newsletter_Issue3.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q3 · Jul – Sep 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q4_ipm", "listId": "q4", "title": "National Indigenous Peoples Month: stories with consent", "date": "2027-10-01", "dateLabel": "Oct 1, 2027", "status": "Scheduled", "pillars": ["comm", "media"], "isSample": false, "coverTag": "Series", "description": "[Series]\n\nA small number of stories, each reviewed by the community before release. Offer the communities a copy in their own language.", "attachments": [{"badge": "DOC", "name": "Story_Guide.docx", "meta": "Guide"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q4 · Oct – Dec 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q4_cm3", "listId": "q4", "title": "Community mobilization workshop 3", "date": "2027-10-20", "dateLabel": "Oct 20, 2027", "status": "Scheduled", "pillars": ["comm", "know"], "isSample": false, "coverTag": "Field event", "description": "[Site to be confirmed]\n\nThird landscape. Use modules M3 and M6, with a storytelling session where participants take their own photos.", "attachments": [{"badge": "DOC", "name": "Event_Report_Template.docx", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q4 · Oct – Dec 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q4_cop", "listId": "q4", "title": "UNFCCC COP32: local results for a global audience", "date": "2027-11-08", "dateLabel": "Nov 2027 (dates TBC)", "status": "Scheduled", "pillars": ["adv", "media"], "isSample": false, "coverTag": "Advocacy moment", "description": "[Dates and location to be confirmed]\n\nPrepare a short results brief, a social post and a media pitch that link site results to the NDC and the National Adaptation Plan. Coordinate with the Climate Change Commission.", "attachments": [{"badge": "DOC", "name": "COP32_Brief.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q4 · Oct – Dec 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q4_vaw", "listId": "q4", "title": "18-Day Campaign to End Violence Against Women begins", "date": "2027-11-25", "dateLabel": "Nov 25, 2027", "status": "Scheduled", "pillars": ["comm", "media"], "isSample": false, "coverTag": "Gender", "description": "[Gender and safeguards]\n\nA respectful post with the project’s gender commitments and a reminder of how to report safeguarding concerns. Agree wording with the gender partner before publishing.", "attachments": [{"badge": "DOC", "name": "Safeguarding_Message.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q4 · Oct – Dec 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q4_review", "listId": "q4", "title": "Year 1 review: results, lessons and next year’s calendar", "date": "2027-12-10", "dateLabel": "Dec 10, 2027", "status": "Scheduled", "pillars": ["know", "adv"], "isSample": false, "coverTag": "Review", "description": "[Internal and partners]\n\nReport to the project team: reach and engagement, field events held, products in the repository, media pick-ups, and what communities told us. Agree changes for next year.", "attachments": [{"badge": "PPT", "name": "Year1_Review.pdf", "meta": "Template"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q4 · Oct – Dec 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "q4_news", "listId": "q4", "title": "Newsletter issue 4: the year in review", "date": "2027-12-16", "dateLabel": "Dec 16, 2027", "status": "Scheduled", "pillars": ["know"], "isSample": false, "coverTag": "Newsletter", "description": "[Newsletter]\n\nThe year in five stories, with thanks to partners and communities. Link to the repository.", "attachments": [{"badge": "DOC", "name": "Newsletter_Issue4.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to Q4 · Oct – Dec 2027", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "h_mid", "listId": "h28", "title": "Mid-term review communications", "date": "2028-06-15", "dateLabel": "Mid 2028 (TBC)", "status": "Scheduled", "pillars": ["adv", "know"], "isSample": false, "coverTag": "Milestone", "description": "[Proposed · date TBC]\n\nA results summary for partners and the funder, a short public version, and a media briefing if the project team agrees.", "attachments": [{"badge": "DOC", "name": "Midterm_Comms_Plan.docx", "meta": "Plan"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to 2028–29 Milestones", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "h_forum", "listId": "h28", "title": "National knowledge forum: results from three landscapes", "date": "2028-10-12", "dateLabel": "Late 2028 (TBC)", "status": "Scheduled", "pillars": ["adv", "know", "media"], "isSample": false, "coverTag": "Milestone", "description": "[Proposed · date TBC]\n\nBring LGUs, Indigenous peoples, national agencies and partners together to share results and lessons. Livestream, summary brief, press release and repository entries.", "attachments": [{"badge": "DOC", "name": "Forum_Concept.docx", "meta": "Draft"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to 2028–29 Milestones", "time": "Application Sample · Nov 2026", "isComment": false}]}, {"id": "h_close", "listId": "h28", "title": "2029 close-out: communications package and legacy products", "date": "2029-09-14", "dateLabel": "2029 (TBC)", "status": "Scheduled", "pillars": ["know", "adv", "media"], "isSample": false, "coverTag": "Milestone", "description": "[Proposed · date TBC]\n\nFinal results brief, case study collection, toolkit handover to LGUs, and an archive of public products in the repository.", "attachments": [{"badge": "ZIP", "name": "Closeout_Package.zip", "meta": "Package"}], "activity": [{"user": "Timothy Castillon", "text": "added this card to 2028–29 Milestones", "time": "Application Sample · Nov 2026", "isComment": false}]}];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & RENDERING
+    // =========================================================================
+    let currentFilter = 'all';
+    let activeCardId = null;
+
+    function renderBoard() {
+      const board = document.getElementById('boardContainer');
+      board.innerHTML = '';
+
+      LISTS.forEach(list => {
+        const filteredCards = CARDS.filter(c => {
+          const inList = c.listId === list.id;
+          const matchesFilter = currentFilter === 'all' || c.pillars.includes(currentFilter);
+          return inList && matchesFilter;
+        });
+
+        const col = document.createElement('section');
+        col.className = 'trello-list';
+        col.setAttribute('aria-label', list.title);
+
+        col.innerHTML = `
+          <div class="list-header">
+            <h3 class="list-title">${list.title}</h3>
+            <span class="list-count">${filteredCards.length}</span>
+          </div>
+          <div class="list-cards">
+            ${filteredCards.map(card => renderBoardCard(card)).join('')}
+          </div>
+        `;
+        board.appendChild(col);
+      });
+    }
+
+    function renderBoardCard(card) {
+      const isApproved = card.status === 'Approved';
+      return `
+        <article class="t-card ${card.isSample ? 'is-sample' : ''}" onclick="openCardModal('${card.id}')" tabindex="0" onkeydown="if(event.key==='Enter') openCardModal('${card.id}')">
+          <div class="t-card-pills">
+            ${card.isSample ? `<span class="t-pill t-pill-sample">Sample Post</span>` : ''}
+            ${card.pillars.map(pKey => {
+              const p = PILLARS[pKey];
+              return p ? `<span class="t-pill ${p.cls}">${p.label}</span>` : '';
+            }).join('')}
+          </div>
+
+          <h4 class="t-card-title">${card.title}</h4>
+          <p class="t-card-excerpt">${card.description.replace(/\n+/g, ' ')}</p>
+
+          <div class="t-card-footer">
+            <span class="t-date-badge ${isApproved ? 't-date-approved' : 't-date-scheduled'}">
+              ${isApproved ? '✓' : '◷'} ${card.dateLabel}
+            </span>
+            <div class="t-meta-right">
+              <span class="t-attach-count">📎 ${card.attachments.length}</span>
+              <span class="t-avatar" title="Timothy Castillon">TC</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 3. CALENDAR VIEW RENDERER
+    // =========================================================================
+    function renderCalendar() {
+      const monthStr = document.getElementById('calMonthSelect').value;
+      const [year, month] = monthStr.split('-').map(Number);
+
+      const firstDate = new Date(year, month - 1, 1);
+      document.getElementById('calMonthHeading').textContent = firstDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const startWeekday = (firstDate.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < startWeekday; i++) {
+        grid.innerHTML += `<div class="cal-cell is-empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayCards = CARDS.filter(c => c.date === iso && (currentFilter === 'all' || c.pillars.includes(currentFilter)));
+
+        grid.innerHTML += `
+          <div class="cal-cell ${dayCards.length ? 'has-event' : ''}">
+            <span class="cal-day-num">${day}</span>
+            ${dayCards.map(c => `
+              <button type="button" class="cal-event-chip ${c.isSample ? 'is-sample' : ''}" onclick="openCardModal('${c.id}')">
+                ${c.isSample ? '★ ' : ''}${c.title}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE GPC-STYLE CARD MODAL
+    // =========================================================================
+    function openCardModal(cardId) {
+      activeCardId = cardId;
+      const card = CARDS.find(c => c.id === cardId);
+      if (!card) return;
+
+      const listObj = LISTS.find(l => l.id === card.listId);
+      const listName = listObj ? listObj.title : 'TRANSCEND';
+
+      document.getElementById('modalListPill').textContent = listName;
+      document.getElementById('modalSublistText').textContent = listName;
+      document.getElementById('modalCoverEyebrow').textContent = card.coverTag || 'TRANSCEND · Sample';
+      document.getElementById('modalCoverSub').textContent = card.isSample ? 'Complete Sample Social Media Post' : 'Placeholder Editorial Card';
+      document.getElementById('modalTitle').textContent = card.title;
+      document.getElementById('modalDateDisplay').textContent = card.dateLabel;
+      document.getElementById('modalTextarea').value = card.description;
+
+      const copyBtn = document.getElementById('btnCopySample');
+      copyBtn.style.display = card.isSample ? 'inline-block' : 'none';
+
+      updateModalStatusUI(card.status);
+
+      document.getElementById('modalAttachments').innerHTML = card.attachments.map(att => `
+        <div class="attachment-item">
+          <span class="att-badge">${att.badge}</span>
+          <div class="att-info">
+            <div class="att-name">${att.name}</div>
+            <div class="att-meta">${att.meta}</div>
+          </div>
+        </div>
+      `).join('');
+
+      renderActivityList(card);
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    function updateModalStatusUI(status) {
+      const circle = document.getElementById('modalStatusCircle');
+      const tag = document.getElementById('modalStatusTag');
+      if (status === 'Approved') {
+        circle.classList.add('approved');
+        tag.className = 'status-toggle-tag approved';
+        tag.textContent = 'Approved';
+      } else {
+        circle.classList.remove('approved');
+        tag.className = 'status-toggle-tag scheduled';
+        tag.textContent = 'Scheduled';
+      }
+    }
+
+    function toggleCardStatus() {
+      const card = CARDS.find(c => c.id === activeCardId);
+      if (!card) return;
+      card.status = card.status === 'Approved' ? 'Scheduled' : 'Approved';
+      card.activity.unshift({
+        user: 'Reviewer',
+        text: `marked this card as ${card.status}`,
+        time: 'Just now',
+        isComment: false
+      });
+      updateModalStatusUI(card.status);
+      renderActivityList(card);
+      renderBoard();
+      renderCalendar();
+    }
+
+    function updateCardCopy(val) {
+      const card = CARDS.find(c => c.id === activeCardId);
+      if (!card) return;
+      card.description = val;
+    }
+
+    function renderActivityList(card) {
+      const container = document.getElementById('modalActivityList');
+      container.innerHTML = card.activity.map(item => `
+        <div class="activity-item">
+          <span class="act-avatar">${item.user.slice(0, 2).toUpperCase()}</span>
+          <div style="flex: 1; min-width: 0;">
+            ${item.isComment ? `
+              <div><strong>${item.user}</strong></div>
+              <div class="act-bubble">${item.text}</div>
+              <span class="act-time">${item.time}</span>
+            ` : `
+              <div><strong>${item.user}</strong> ${item.text}</div>
+              <span class="act-time">${item.time}</span>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addComment() {
+      const input = document.getElementById('newCommentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const card = CARDS.find(c => c.id === activeCardId);
+      if (!card) return;
+
+      card.activity.unshift({
+        user: 'Reviewer',
+        text,
+        time: 'Just now',
+        isComment: true
+      });
+      input.value = '';
+      renderActivityList(card);
+    }
+
+    function closeCardModal() {
+      document.getElementById('cardModal').classList.remove('open');
+      activeCardId = null;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, FILTERS & DETERRENCE HELPERS
+    // =========================================================================
+    function switchView(mode) {
+      const board = document.getElementById('boardContainer');
+      const cal = document.getElementById('calendarContainer');
+      const btnB = document.getElementById('btnBoardView');
+      const btnC = document.getElementById('btnCalendarView');
+
+      if (mode === 'board') {
+        board.style.display = 'flex';
+        cal.classList.remove('active');
+        btnB.classList.add('active');
+        btnC.classList.remove('active');
+      } else {
+        board.style.display = 'none';
+        cal.classList.add('active');
+        btnC.classList.add('active');
+        btnB.classList.remove('active');
+        renderCalendar();
+      }
+    }
+
+    function setFilter(pillar) {
+      currentFilter = pillar;
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === pillar);
+      });
+      renderBoard();
+      renderCalendar();
+    }
+
+    function copySampleText() {
+      const textarea = document.getElementById('modalTextarea');
+      textarea.select();
+      document.execCommand('copy');
+      showToast('Sample post copy copied to clipboard.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Subtle right-click deterrence on the protected workspace
+    document.getElementById('protectedWorkspace').addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      showToast('© Timothy Castillon · Application Sample');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeCardModal();
+    });
+
+    window.onload = function () {
+      renderBoard();
+      renderCalendar();
+    };
+  </script>
+</body>
+</html>

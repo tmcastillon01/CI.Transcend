@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><title>Introducing TRANSCEND | Output 01</title><meta name="description" content="Sample introduction to the TRANSCEND project, with community knowledge products and a repository." /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" /><style>
+:root{--ink:#0b1420;--fog:#f4f2ee;--white:#fff;--sage:#002147;--sage-lt:#e9edf3;--gold:#ab7d2c;--gold-lt:#e2c68c;--muted:#5b626d;--border:#e1ddd4;--radius:8px;--nav-h:64px;
+--z-ridge:#2F6B4F;--z-farm:#9A8A2F;--z-river:#2A7FA8;--z-mangrove:#1F7A72;--z-reef:#D9674A;--leaf:#2F6B4F;--sea:#2A7FA8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fog);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav.site{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 5vw;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:inline-flex;align-items:center;gap:.75rem;font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);white-space:nowrap}
+.nav-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;background:var(--sage);color:#fff;border-radius:9px;box-shadow:0 3px 0 var(--gold);font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;line-height:1;margin-bottom:3px}
+.nav-badge{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+.nav-cta{flex-shrink:0;white-space:nowrap;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem 1.1rem;border:1px solid var(--sage);border-radius:var(--radius);color:var(--sage);transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--sage);color:#fff}
+@media(max-width:760px){.nav-logo span:last-child{display:none}.nav-badge{display:none}}
+.k{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.wrap{max-width:1200px;margin:0 auto}
+section.blk{padding:2.6rem 5vw}
+section.blk.alt{background:var(--sage-lt)}
+.sec-k{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:.5rem}
+.sec-t{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.55rem,2.6vw,2.2rem);line-height:1.2;margin-bottom:.6rem}
+.sec-s{color:var(--muted);max-width:68ch;margin-bottom:1.5rem;font-size:.97rem}
+.hero{padding:calc(var(--nav-h) + 2.4rem) 5vw 2.2rem;background:var(--sage);color:#fff}
+.hero .k{color:var(--gold);margin-bottom:.9rem}
+.hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;margin-bottom:.9rem;max-width:22ch}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{color:rgba(255,255,255,.8);max-width:66ch;font-size:1rem;line-height:1.75}
+.notice{margin-top:1.2rem;border-left:3px solid var(--gold);padding:.1rem 0 .1rem .9rem;font-size:.82rem;color:rgba(255,255,255,.85);max-width:72ch}
+.notice strong{color:var(--gold-lt)}
+.card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:var(--radius);padding:1.3rem 1.4rem}
+.card h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.2rem;line-height:1.25;margin-bottom:.4rem}
+.card p{font-size:.88rem;color:#3b434d;line-height:1.65}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:40px;padding:.5rem 1.1rem;background:var(--sage);color:#fff;border:0;border-radius:var(--radius);font-size:.84rem;font-weight:500;transition:background .2s}
+.btn:hover{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--sage);border:1px solid var(--sage)}
+.btn.ghost:hover{background:var(--sage);color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:.25rem .8rem;border:1px solid var(--sage);border-radius:99px;background:#fff;color:var(--sage);font-size:.78rem;font-weight:500;transition:all .15s}
+.chip[aria-pressed="true"],.chip.on{background:var(--sage);color:#fff}
+.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;background:var(--sage-lt);color:var(--sage)}
+.tbl-wrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.82rem;min-width:620px}
+table.t th{text-align:left;font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--sage);padding:.5rem .8rem .5rem 0;border-bottom:2px solid var(--sage)}
+table.t td{padding:.65rem .8rem .65rem 0;vertical-align:top;border-bottom:1px solid var(--border);color:#3b434d;line-height:1.55}
+table.t td:first-child{color:var(--ink);font-weight:600}
+.src-list{list-style:none;display:grid;gap:.5rem;font-size:.82rem;color:#3b434d}
+.src-list a{color:var(--sage);text-decoration:underline;text-underline-offset:2px}
+.src-list a:hover{color:var(--gold)}
+details.srcs{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.2rem}
+details.srcs summary{cursor:pointer;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+details.srcs[open] summary{margin-bottom:.8rem}
+.tcx{background:var(--fog);padding:2.4rem 5vw;border-top:1px solid var(--border)}
+.tcx-wrap{max-width:1200px;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:1.35fr 1fr;align-items:start}
+@media(max-width:860px){.tcx-wrap{grid-template-columns:1fr}}
+.tcx-note{border-top:3px solid var(--gold);padding:1.2rem 0 0}
+.tcx-note h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.25;margin-bottom:.9rem}
+.tcx-note ul{list-style:none;display:grid;gap:.75rem}
+.tcx-note li{position:relative;padding-left:1.4rem;font-size:.9rem;color:#3b434d}
+.tcx-note li::before{content:'';position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--gold)}
+.tcx-disc{background:var(--sage);color:#fff;border-left:5px solid var(--gold);padding:1.6rem 1.7rem}
+.tcx-disc .k{color:var(--gold-lt);margin-bottom:.5rem}
+.tcx-disc p{font-size:.9rem;color:rgba(255,255,255,.88)}
+.tcx-disc p+p{margin-top:.7rem;font-size:.82rem;color:rgba(255,255,255,.7)}
+footer.site{background:var(--sage);color:rgba(255,255,255,.5);text-align:center;padding:2rem 5vw calc(2rem + env(safe-area-inset-bottom));font-size:.8rem;letter-spacing:.04em}
+footer.site span{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:var(--sage);color:#fff;font:500 13px/1.4 Inter,system-ui,sans-serif;padding:10px 16px;border-radius:8px;border-bottom:3px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.lang{display:inline-flex;border:1px solid var(--sage);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:.3rem .9rem;font-size:.78rem;font-weight:500;color:var(--sage);min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--sage);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .2rem}
+.ztab{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.3rem .9rem;border-radius:99px;border:1.5px solid var(--c,#002147);background:#fff;font-size:.8rem;font-weight:500;color:var(--ink)}
+.ztab i{width:.7rem;height:.7rem;border-radius:50%;background:var(--c,#002147)}
+.ztab[aria-selected="true"]{background:var(--c,#002147);color:#fff}
+.ztab[aria-selected="true"] i{background:#fff}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.obs-wrap{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.4rem .6rem .2rem;box-shadow:0 10px 30px rgba(0,33,71,.06)}
+.controls-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.85rem;margin:1.1rem 0 .6rem}
+.controls-left{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.btn-synth{appearance:none;background:#fff;color:var(--ink);border:1px solid var(--sage);border-radius:var(--radius);padding:.52rem 1.15rem;font-size:.82rem;font-weight:500;display:inline-flex;align-items:center;gap:.48rem;box-shadow:0 2px 8px rgba(11,20,32,.05);transition:all .25s;min-height:42px}
+.btn-synth:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(11,20,32,.09)}
+.btn-synth.is-active{background:var(--sage);color:#fff}
+.pillgrp{display:inline-flex;flex-wrap:wrap;gap:.35rem;background:var(--sage-lt);padding:.25rem;border-radius:var(--radius);border:1px solid rgba(11,20,32,.14)}
+.pillgrp button{appearance:none;background:transparent;border:0;border-radius:6px;padding:.4rem .7rem;font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);min-height:34px}
+.pillgrp button:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.pillgrp button.active{background:var(--sage);color:#fff;font-weight:700}
+.status-caption{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:.88rem;color:var(--muted)}
+.obs-stage{position:relative;width:100%;overflow-x:auto}
+canvas#obsCanvas{display:block;width:100%;height:auto;min-width:760px;cursor:crosshair;touch-action:manipulation}
+.swipe{display:none;font-size:.78rem;color:var(--muted);margin:.3rem 0}
+@media(max-width:760px){.swipe{display:block}.controls-bar .pillgrp{width:100%}}
+.keystrip{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-size:.78rem;color:#3b434d;align-items:center;margin:.7rem 0 1rem}
+.keystrip span{display:inline-flex;align-items:center;gap:.35rem}
+.keystrip i{width:10px;height:14px;clip-path:polygon(50% 0,100% 65%,50% 100%,0 65%);display:inline-block}
+.infopanel{background:var(--sage);color:#fff;border-radius:12px;border-left:5px solid var(--gold);padding:1rem 1.2rem;margin-bottom:1rem;min-height:110px}
+.infopanel .k2{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt)}
+.infopanel .t{font-family:'DM Serif Display',Georgia,serif;font-size:1.25rem;margin:.15rem 0}
+.infopanel .m{font-family:'Space Mono',monospace;font-size:.78rem;color:#d6e1e8}
+.infopanel .d{font-size:.86rem;color:rgba(255,255,255,.84);margin-top:.3rem;line-height:1.55}
+.note{background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:var(--radius);padding:.8rem 1rem;font-size:.85rem;line-height:1.6;color:#3b434d}
+.note b{color:var(--ink)}
+.explain-row{display:grid;gap:.8rem;margin-bottom:1rem}
+@media(min-width:900px){.explain-row{grid-template-columns:1fr 1fr}}
+.tip{position:fixed;z-index:50;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s;background:rgba(11,20,32,.96);color:#f4f2ee;padding:.75rem .95rem;border-radius:10px;max-width:295px;box-shadow:0 12px 28px rgba(15,22,28,.22);border:1px solid rgba(244,242,238,.14)}
+.tip.visible{opacity:1;transform:translateY(0)}
+.tip .a{font-family:'Space Mono',monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:#e2c68c;margin-bottom:.2rem}
+.tip .b{font-family:'DM Serif Display',Georgia,serif;font-size:1.02rem;line-height:1.25;color:#fff}
+.tip .c{font-family:'Space Mono',monospace;font-size:.76rem;color:#D6E1E8;margin-top:.3rem;padding-top:.3rem;border-top:1px solid rgba(244,242,238,.12)}
+.tip .d{font-size:.74rem;color:#B8C4CC;margin-top:.28rem;line-height:1.4}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem;margin:1.2rem 0 1.6rem}
+.fact{background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:var(--radius);padding:.9rem 1rem}
+.fact b{display:block;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:.2rem}
+.fact span{font-size:.88rem;color:#2b333d;line-height:1.5}
+.oneliner{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.25rem,2.3vw,1.7rem);line-height:1.35;color:var(--sage);border-left:4px solid var(--gold);padding:.2rem 0 .2rem 1.1rem;margin:0 0 1.4rem;max-width:44ch}
+.audbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.audbar .lang{margin-left:auto}
+.expl{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;align-items:start}
+@media(max-width:860px){.expl{grid-template-columns:1fr}}
+.say{background:var(--sage);color:#fff;border-radius:12px;border-left:5px solid var(--gold);padding:1.3rem 1.5rem}
+.say .k{color:var(--gold-lt);margin-bottom:.5rem}
+.say p.s{font-size:1.04rem;line-height:1.75;color:rgba(255,255,255,.94)}
+.say .meta{margin-top:.9rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.22);font-size:.78rem;color:rgba(255,255,255,.7)}
+.coach{display:grid;gap:.8rem}
+.coach .c{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;border-left:4px solid var(--gold)}
+.coach .c.no{border-left-color:#B8332A}
+.coach .c b{display:block;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;font-weight:400;color:var(--sage);margin-bottom:.2rem}
+.coach .c p{font-size:.86rem;color:#3b434d;line-height:1.6}
+.faq{display:grid;gap:.6rem;max-width:900px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.2rem 1.1rem}
+.faq summary{cursor:pointer;font-weight:600;font-size:.95rem;padding:.8rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:1.3rem;color:var(--gold);flex-shrink:0}
+.faq details[open] summary::after{content:'–'}
+.faq details p{font-size:.9rem;color:#3b434d;line-height:1.7;padding:0 0 1rem}
+
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:end;max-width:1200px;margin:0 auto}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero-facts{display:grid;gap:.6rem;border-left:1px solid rgba(255,255,255,.2);padding-left:1.4rem}
+@media(max-width:860px){.hero-facts{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem}}
+.hero-facts div{font-size:.84rem;color:rgba(255,255,255,.82)}
+.hero-facts b{display:block;font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);font-weight:400}
+/* transect */
+.transect{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem 1rem .6rem;box-shadow:0 10px 30px rgba(0,33,71,.07)}
+.transect svg{display:block;width:100%;height:auto}
+.zone{cursor:pointer}
+.zone .shape{transition:opacity .2s,filter .2s;opacity:.88}
+.zone:hover .shape,.zone:focus-visible .shape{opacity:1}
+.zone.on .shape{opacity:1;filter:drop-shadow(0 0 0 #000)}
+.zone.dim .shape{opacity:.38}
+.zone text{pointer-events:none}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .2rem}
+.ztab{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.3rem .9rem;border-radius:99px;border:1.5px solid var(--c);background:#fff;font-size:.8rem;font-weight:500;color:var(--ink)}
+.ztab i{width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
+.ztab[aria-selected="true"]{background:var(--c);color:#fff}
+.ztab[aria-selected="true"] i{background:#fff}
+.lang{display:inline-flex;border:1px solid var(--sage);border-radius:99px;overflow:hidden;margin-left:auto}
+.lang button{border:0;background:#fff;padding:.3rem .9rem;font-size:.78rem;font-weight:500;color:var(--sage);min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--sage);color:#fff}
+.tabs-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1rem;margin-top:1rem}
+@media(max-width:900px){.trio{grid-template-columns:1fr}}
+.pane{background:#fff;border:1px solid var(--border);border-top:4px solid var(--zc,var(--gold));border-radius:var(--radius);padding:1.1rem 1.25rem}
+.pane .k{color:var(--zc,var(--gold));margin-bottom:.4rem;font-size:.64rem}
+.pane h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.15rem;margin-bottom:.45rem;line-height:1.25}
+.pane p,.pane li{font-size:.86rem;color:#3b434d;line-height:1.65}
+.pane ul{list-style:none;display:grid;gap:.4rem}
+.pane li{padding-left:1rem;position:relative}
+.pane li::before{content:'–';position:absolute;left:0;color:var(--zc,var(--gold))}
+.pane.guide{background:var(--sage);color:#fff;border-top-color:var(--gold)}
+.pane.guide .k{color:var(--gold-lt)}
+.pane.guide p{color:rgba(255,255,255,.92);font-size:.98rem;line-height:1.7}
+.pane.guide .act{margin-top:.8rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.22);font-size:.84rem;color:rgba(255,255,255,.85)}
+.pane.guide .act b{color:var(--gold-lt);font-weight:600}
+.mini{display:grid;gap:.15rem;font-size:.8rem;margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--border)}
+.mini b{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);font-weight:400}
+.illus{display:inline-block;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;background:#fff4dc;color:#7a5410;border:1px solid #ecd9a8;border-radius:4px;padding:.1rem .4rem;margin-left:.4rem;vertical-align:middle}
+/* toolkit */
+.mod{display:flex;flex-direction:column;gap:.5rem;position:relative}
+.mod .code{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.1em}
+.mod .meta{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.5rem}
+.mod label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:500;color:var(--sage);margin-top:.5rem;padding-top:.6rem;border-top:1px solid var(--border);cursor:pointer;min-height:32px}
+.mod input{width:18px;height:18px;accent-color:var(--sage)}
+.mod.hide{display:none}
+.mod.sel{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage-lt)}
+.builder{margin-top:1.2rem;background:var(--sage);color:#fff;border-radius:12px;border-left:5px solid var(--gold);padding:1.3rem 1.5rem;display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem}
+@media(max-width:820px){.builder{grid-template-columns:1fr}}
+.builder .k{color:var(--gold-lt);margin-bottom:.4rem}
+.builder .big{font-family:'DM Serif Display',Georgia,serif;font-size:2.2rem;line-height:1}
+.builder p,.builder li{font-size:.86rem;color:rgba(255,255,255,.86)}
+.builder ul{list-style:none;display:grid;gap:.35rem;margin-top:.4rem}
+.builder li{padding-left:1rem;position:relative}
+.builder li::before{content:'–';position:absolute;left:0;color:var(--gold-lt)}
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;counter-reset:s}
+@media(max-width:980px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+.flow .st{background:#fff;border:1px solid var(--border);border-top:3px solid var(--sage);border-radius:var(--radius);padding:1rem 1rem 1.1rem;counter-increment:s;position:relative}
+.flow .st::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sage);color:#fff;font-family:'Space Mono',monospace;font-size:.72rem;margin-bottom:.5rem}
+.flow h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.05rem;line-height:1.25;margin-bottom:.3rem}
+.flow p{font-size:.8rem;color:#3b434d;line-height:1.55}
+.flow .who{margin-top:.5rem;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+/* repository */
+.rtabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid var(--sage);margin-bottom:1rem}
+.rtab{border:0;background:transparent;padding:.6rem 1rem;font-size:.82rem;font-weight:600;color:var(--muted);border-radius:8px 8px 0 0;min-height:44px}
+.rtab[aria-selected="true"]{background:var(--sage);color:#fff}
+.rpanel[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.filters input[type=search]{flex:1 1 220px;min-height:40px;padding:.4rem .8rem;border:1px solid var(--border);border-radius:var(--radius);font:inherit;font-size:.86rem;background:#fff}
+.filters select{min-height:40px;padding:.3rem .6rem;border:1px solid var(--border);border-radius:var(--radius);font:inherit;font-size:.82rem;background:#fff}
+.recs{display:grid;gap:.6rem}
+.rec{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:start;background:#fff;border:1px solid var(--border);border-left:4px solid var(--rc,var(--sage));border-radius:var(--radius);padding:.85rem 1rem}
+@media(max-width:640px){.rec{grid-template-columns:1fr}}
+.rec .ty{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rc,var(--sage));min-width:5.5rem;padding-top:.15rem}
+.rec h4{font-size:.92rem;font-weight:600;line-height:1.35;margin-bottom:.2rem}
+.rec p{font-size:.8rem;color:#4a525d;line-height:1.55}
+.rec .m{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}
+.rec .side{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;font-size:.74rem;color:var(--muted);white-space:nowrap}
+@media(max-width:640px){.rec .side{align-items:flex-start}}
+.acc{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;border-radius:4px;color:#fff}
+.acc.public{background:var(--z-ridge)}.acc.consortium{background:var(--sage)}.acc.internal{background:#6a707a}
+.count{font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.8rem;align-items:stretch}
+@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .arr{transform:rotate(90deg);justify-self:center}}
+.arch .box{background:#fff;border:1px solid var(--border);border-top:3px solid var(--sage);border-radius:var(--radius);padding:1rem 1.1rem}
+.arch .box.p{border-top-color:var(--gold)}
+.arch .box h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.1rem;margin-bottom:.35rem}
+.arch .box ul{list-style:none;display:grid;gap:.3rem;font-size:.8rem;color:#3b434d}
+.arch .box li{padding-left:.9rem;position:relative;line-height:1.5}
+.arch .box li::before{content:'–';position:absolute;left:0;color:var(--gold)}
+.arch .arr{align-self:center;font-size:1.6rem;color:var(--gold)}
+.tmpl{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:820px){.tmpl{grid-template-columns:1fr}}
+.doc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem}
+.doc h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.2rem;margin-bottom:.2rem}
+.doc .st{font-size:.7rem;margin-bottom:.7rem}
+.doc dl{display:grid;gap:.55rem}
+.doc dt{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.doc dd{font-size:.84rem;color:#3b434d;line-height:1.55;margin-top:.1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem;margin-top:1rem}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem}
+.kpi b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.05rem;color:var(--sage);line-height:1.25}
+.kpi span{font-size:.78rem;color:var(--muted)}
+</style><meta name="robots" content="noindex, nofollow, noarchive" /><meta name="googlebot" content="noindex, nofollow" />
+<style>html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}</style>
+<script>/* Deterrence only: stops casual saving and copying, not a determined person. */
+(function(){var msg='Application sample by Timothy Castillon. Source download is disabled.';function toast(){var t=document.getElementById('tcxToast');if(!t){t=document.createElement('div');t.id='tcxToast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
+document.addEventListener('contextmenu',function(e){e.preventDefault();toast()});
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(e.key==='F12'||(m&&e.shiftKey&&'ijc'.indexOf(k)>-1&&k)||(e.metaKey&&e.altKey&&'ijcu'.indexOf(k)>-1&&k)||(m&&(k==='u'||k==='s'||k==='p'))){e.preventDefault();toast()}})})();</script></head><body><nav class="site"><a class="nav-logo" href="../index.html" aria-label="Timothy Castillon – main portfolio"><span class="nav-mark" aria-hidden="true">TC</span><span>Timothy Castillon</span></a><span class="nav-badge">Output 01 · Introducing TRANSCEND</span><a class="nav-cta" href="transcend-comms.html">← Sample Work</a></nav>
+<header class="hero"><div class="hero-grid"><div>
+<p class="k">Output 01 · Introducing TRANSCEND · knowledge products</p>
+<h1><em>TRANSCEND</em>, explained for people who have never heard of it</h1>
+<p class="lead">When someone asks what TRANSCEND is, the best answer depends on who is asking. This page shows how I would introduce the project to a community member, an LGU officer, a partner and a journalist. It then shows how the same material grows into community guides, a training toolkit and a repository, working with the M&amp;E team and the technical advisors.</p>
+<div class="notice" role="note"><span><strong>Sample for a job application.</strong> Project facts come from public sources, listed at the bottom of the page. Anything labelled <em>illustrative</em> is a placeholder I wrote to show the format. It is not TRANSCEND data.</span></div>
+</div>
+<div class="hero-facts" aria-label="Project facts from public sources">
+<div><b>What TRANSCEND is</b>A project of the Philippines and Germany’s International Climate Initiative (IKI), carried out by a consortium with GIZ as implementing organisation, running to 2029.</div>
+<div><b>Where</b>Three landscapes: Southern Luzon, Western Visayas and Northern Mindanao.</div>
+<div><b>Where CI sits</b>Conservation International leads the land-based work. Rare and the Foundation for the Philippine Environment lead marine and fisheries.</div>
+</div></div></header>
+
+
+<section class="blk" id="intro"><div class="wrap">
+<p class="sec-k">Part 1 · Introducing TRANSCEND</p>
+<h2 class="sec-t">The 30-second version, for four different listeners</h2>
+<p class="oneliner">TRANSCEND helps the Philippines turn its climate and nature commitments into plans and action in the places where people live and work, from the mountain top to the reef.</p>
+<div class="facts" aria-label="Quick facts from public sources">
+<div class="fact"><b>Full name</b><span>Transformative Actions for Climate and Ecological Protection and Development</span></div>
+<div class="fact"><b>Who backs it</b><span>The Philippines and Germany, through Germany’s International Climate Initiative (IKI)</span></div>
+<div class="fact"><b>Who runs it</b><span>A consortium of GIZ, Conservation International Philippines, Rare, UN-Habitat and UNIDO</span></div>
+<div class="fact"><b>Size and length</b><span>€32.7 million (about US$36.8 million), running through 2029</span></div>
+<div class="fact"><b>Where</b><span>Southern Luzon, Western Visayas and Northern Mindanao</span></div>
+</div>
+<p class="sec-s" style="margin-bottom:1rem">The right explanation depends on who is asking. Pick a listener to see how I would introduce the project, what I would leave out, and the question I would ask back.</p>
+<div class="audbar"><div class="tabs" id="audTabs" role="tablist" aria-label="Choose a listener" style="margin:0"></div>
+<div class="lang" role="group" aria-label="Language of the script"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fil" aria-pressed="false">Filipino</button></div></div>
+<div class="expl" aria-live="polite"><div class="say" id="say"></div><div class="coach" id="coach"></div></div>
+</div></section>
+
+
+<section class="blk" id="frame"><div class="wrap">
+<p class="sec-k">Part 2 · Interactive overview</p>
+<h2 class="sec-t">Where TRANSCEND sits: the partners, the commitments and the 2030 goals</h2>
+<p class="sec-s">I built this visual to show how a few public numbers can be made easy to read. Every shape stands for one thing you can count. Hover or tap a shape to see what it is and where the figure comes from, then press Merge to bring the three circles together.</p>
+<div class="controls-bar">
+<div class="controls-left">
+<button id="synthBtn" class="btn-synth" type="button" aria-pressed="false"><span>✦ Merge into one landscape</span></button>
+<div class="pillgrp" role="group" aria-label="Highlight one circle">
+<button class="active" data-f="all" type="button">All</button><button data-f="partners" type="button">Partners</button><button data-f="ndc" type="button">Climate · NDC</button><button data-f="gbf" type="button">Biodiversity · GBF</button></div></div>
+<span id="statusCaption" class="status-caption">Three separate circles · 182 shapes</span></div>
+<p class="swipe">Swipe sideways to see the whole picture →</p>
+<div class="obs-wrap"><div class="obs-stage"><canvas id="obsCanvas" role="img" aria-label="Interactive graphic with three circles of shapes. One shows 22 organisations named on public TRANSCEND pages, one shows the Philippines' 75 percent NDC target split into 7 percent domestic and 68 percent conditional, and one shows the two 30 percent targets of the Global Biodiversity Framework."></canvas></div></div>
+<div class="keystrip" aria-label="Key">
+<span><i style="background:#002147"></i>Government partners</span><span><i style="background:#ab7d2c"></i>Funders</span><span><i style="background:#2A7FA8"></i>Consortium</span><span><i style="background:#1F7A72"></i>Supporting partners</span>
+<span><i style="background:#2F6B4F"></i>NDC: domestic effort</span><span><i style="background:#5FA8C8"></i>NDC: needs outside support</span><span><i style="background:#c3c8ce"></i>NDC: emissions left</span>
+<span><i style="background:#9A8A2F"></i>GBF: conserve</span><span><i style="background:#D9674A"></i>GBF: restore</span></div>
+<div class="infopanel" id="info" aria-live="polite"><div class="k2" id="iK">Hover or tap a shape</div><div class="t" id="iT">Try one in the left circle</div><div class="m" id="iM">Each shape is one organisation or one percent</div><div class="d" id="iD">The details stay here after you move away, which makes the graphic easier to read on a phone.</div></div>
+<div class="explain-row"><div class="note" id="modeNote"><b>Separate view.</b> The left circle counts the organisations named on public project pages. The right circle shows what the Philippines’ updated NDC asks for. The bottom circle shows the two 30% goals of the Kunming-Montreal framework. Press <b>Merge</b> to put them in one picture.</div>
+<div class="note"><b>What this does not show.</b> It does not show money, progress or results. Partner counts come from the public IKI and Climate Change Commission pages and exclude LGUs, Indigenous peoples and communities, who are the people the project works with rather than listed partners. The two global goals are for 2030 and apply worldwide, not to TRANSCEND alone.</div></div>
+</div></section>
+
+<section class="blk alt" id="transect"><div class="wrap">
+<p class="sec-k">Part 3 · Community knowledge product</p>
+<h2 class="sec-t">From ridge to reef, one zone at a time</h2>
+<p class="sec-s">Choose a zone to see the same finding written for three readers: the technical note a specialist would write, the community guide a facilitator would read out (in English or Filipino), and the M&amp;E indicator that shows whether it worked.</p>
+<div class="transect" role="group" aria-label="Ridge-to-reef transect, five zones">
+<svg id="svg" viewBox="0 0 1000 310" role="img" aria-label="Cross-section from a forested ridge down through farms, a river, mangroves and a coral reef"></svg>
+<div class="tabs-row"><div class="tabs" id="ztabs" role="tablist" aria-label="Zones"></div>
+<div class="lang" role="group" aria-label="Guide language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fil" aria-pressed="false">Filipino</button></div></div>
+</div>
+<div class="trio" id="trio" aria-live="polite">
+<article class="pane" id="pTech"></article>
+<article class="pane guide" id="pGuide"></article>
+<article class="pane" id="pMe"></article>
+</div>
+</div></section>
+
+
+<section class="blk" id="faq"><div class="wrap">
+<p class="sec-k">Part 4 · Common questions</p>
+<h2 class="sec-t">What people usually ask first</h2>
+<p class="sec-s">Short answers based on public sources. Where the public record does not say, the answer says so, and I would confirm it with the project team before using it.</p>
+<div class="faq">
+<details><summary>What does “ridge to reef” mean?</summary><p>It means treating the land and the sea as one system. What happens on the ridge, in the forest and on the farm affects the river, the coast and the reef downstream. Planning for all of it together tends to work better than planning each piece alone.</p></details>
+<details><summary>Who pays for it, and who runs it?</summary><p>Germany’s International Climate Initiative (IKI) funds it, with €32.7 million for the whole project. GIZ is the implementing organisation and leads a consortium with Conservation International Philippines, Rare, UN-Habitat and UNIDO. The Climate Change Commission and DENR are the main government partners. Conservation International leads the land-based work, while Rare and the Foundation for the Philippine Environment lead marine and fisheries.</p></details>
+<details><summary>Where does it work?</summary><p>In three landscapes: Southern Luzon, Western Visayas and Northern Mindanao. UN-Habitat has started technical support in Oriental Mindoro, Iloilo and Misamis Oriental. The public pages I used do not list every site, so I would confirm site names with the project team before naming any in a post or a press release.</p></details>
+<details><summary>What do communities and LGUs actually get?</summary><p>Mostly technical support and planning help. According to the public project page, Conservation International and Rare have met local governments, fisher and forester groups and reserve management bodies, and have started training on managing marine protected areas and supporting local forest conservation plans. UN-Habitat is training provinces on a climate risk diagnostic tool. The project is not a grant for individual households, and I would not suggest otherwise.</p></details>
+<details><summary>How does it connect to national and global commitments?</summary><p>It is meant to help deliver the Philippines’ Nationally Determined Contribution under the Paris Agreement, the National Adaptation Plan, the Philippine Biodiversity Strategy and Action Plan and the Kunming-Montreal Global Biodiversity Framework. Results from the sites are supposed to feed back into national policy over time.</p></details>
+<details><summary>How long does it run?</summary><p>The project is described as running to 2029. Sources differ slightly on the start (the IKI page lists January 2023, while other pages say 2024), so in public materials I would write “through 2029” and avoid a start date.</p></details>
+<details><summary>How can someone take part or get more information?</summary><p>The first stop is the LGU’s planning or environment office, or the Conservation International Philippines team. In a real campaign I would add a named focal person and an email address here, once the project team has approved them.</p></details>
+</div></div></section>
+
+<section class="blk alt" id="toolkit"><div class="wrap">
+<p class="sec-k">Part 5 · Turning the explainer into a toolkit</p>
+<h2 class="sec-t">A toolkit built from six modules</h2>
+<p class="sec-s">Each module is one session with its own facilitator card, handout and M&amp;E link. Filter by audience and tick the modules you want to see a draft session plan and the materials to prepare.</p>
+<div class="filters" role="group" aria-label="Filter modules by audience"><span class="k" style="color:var(--sage)">Audience</span>
+<button class="chip" type="button" aria-pressed="true" data-a="all">All</button><button class="chip" type="button" aria-pressed="false" data-a="community">Communities</button><button class="chip" type="button" aria-pressed="false" data-a="lgu">LGU staff</button><button class="chip" type="button" aria-pressed="false" data-a="partner">NGO and partner staff</button></div>
+<div class="grid g3" id="mods"></div>
+<div class="builder" aria-live="polite"><div><p class="k">Your session plan</p><div class="big" id="bMin">0 min</div><p id="bSub">Tick one or more modules to build a plan.</p></div><div><p class="k">Materials to print or prepare</p><ul id="bList"><li>Nothing selected yet</li></ul></div></div>
+</div></section>
+
+<section class="blk" id="cocreate"><div class="wrap">
+<p class="sec-k">How the products get made</p>
+<h2 class="sec-t">Co-creation with M&amp;E and technical advisors</h2>
+<p class="sec-s">The position asks for knowledge products that come out of implementation and are developed with the project team. This is the routine I would follow, with a named owner for each step.</p>
+<div class="flow">
+<div class="st"><h3>Spot the product</h3><p>M&amp;E flags a result or a gap in the results framework that a guide, case study or brief could serve.</p><div class="who">M&amp;E · Comms</div></div>
+<div class="st"><h3>One-page evidence brief</h3><p>The technical advisor states the finding, the data source and the limits in a short template.</p><div class="who">Technical advisor</div></div>
+<div class="st"><h3>Plain-language draft</h3><p>I write it for the named reader, in English and Filipino, with the indicator it supports.</p><div class="who">Comms</div></div>
+<div class="st"><h3>Check three ways</h3><p>Technical accuracy, gender and inclusion, and a read-aloud test with five community members.</p><div class="who">Advisor · Gender · Community</div></div>
+<div class="st"><h3>Publish and file</h3><p>Version, tag and release to the right access level in the repository; log reuse.</p><div class="who">Comms · KM</div></div>
+</div></div></section>
+
+<section class="blk alt" id="repo"><div class="wrap">
+<p class="sec-k">Part 6 · Knowledge repository</p>
+<h2 class="sec-t">A repository for milestones, lessons and case studies</h2>
+<p class="sec-s">The structure follows work I have done before. At WMO I administered SharePoint and the intranet and built a list tracking more than 100 projects. At UNHCR I ran the public Drupal site. Here, working files stay in SharePoint with required metadata, and cleared products go to Drupal for wider audiences.</p>
+<div class="rtabs" role="tablist" aria-label="Repository views">
+<button class="rtab" role="tab" aria-selected="true" aria-controls="rp1" id="rt1">Browse records</button>
+<button class="rtab" role="tab" aria-selected="false" aria-controls="rp2" id="rt2">How it is structured</button>
+<button class="rtab" role="tab" aria-selected="false" aria-controls="rp3" id="rt3">Templates</button>
+<button class="rtab" role="tab" aria-selected="false" aria-controls="rp4" id="rt4">Is it working?</button></div>
+
+<div class="rpanel" id="rp1" role="tabpanel" aria-labelledby="rt1">
+<div class="filters"><input type="search" id="q" placeholder="Search records, e.g. mangrove, gender, Iloilo" aria-label="Search records" />
+<select id="fType" aria-label="Record type"><option value="">All types</option></select>
+<select id="fLand" aria-label="Landscape"><option value="">All landscapes</option></select>
+<select id="fAcc" aria-label="Access level"><option value="">All access levels</option><option value="public">Public (Drupal)</option><option value="consortium">Consortium (SharePoint)</option><option value="internal">Internal (SharePoint)</option></select></div>
+<p class="count" id="count"></p><div class="recs" id="recs"></div>
+<p class="sec-s" style="margin:1rem 0 0;font-size:.8rem">Records marked “Public record” point to the real public page. The rest are illustrative placeholders that show the metadata and the kind of record the repository would hold.</p>
+</div>
+
+<div class="rpanel" id="rp2" role="tabpanel" aria-labelledby="rt2" hidden>
+<div class="arch">
+<div class="box"><h3>1 · Capture</h3><ul><li>Field reports, M&amp;E data, event notes, photos with consent forms</li><li>Microsoft Forms for after-action reviews</li><li>Every upload gets required metadata</li></ul></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box p"><h3>2 · Manage in SharePoint</h3><ul><li>Document libraries by record type</li><li>Metadata columns drive search and views</li><li>Milestone tracker list, linked to the results framework</li><li>Review status flow with Power Automate reminders</li></ul></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><h3>3 · Publish on Drupal</h3><ul><li>Cleared public products only</li><li>Content types for case study, toolkit, policy brief</li><li>Same tags as SharePoint so search matches</li><li>Feeds newsletter and consortium channels</li></ul></div>
+</div>
+<div class="tbl-wrap" style="margin-top:1.2rem"><table class="t"><thead><tr><th>Metadata field</th><th>Example values</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Record type</td><td>Milestone · Lesson learned · Case study · Toolkit · Policy brief · Event report</td><td>Decides the template, the review path and where it is published.</td></tr>
+<tr><td>Landscape</td><td>Southern Luzon · Western Visayas · Northern Mindanao · National</td><td>Lets LGUs and partners find what applies to their site.</td></tr>
+<tr><td>Theme</td><td>Biodiversity · Adaptation · Marine · Gender · Governance · Finance</td><td>Matches the project’s own work streams and cross-cutting issues.</td></tr>
+<tr><td>Indicator link</td><td>ID from the results framework</td><td>Connects each product to the M&amp;E result it evidences.</td></tr>
+<tr><td>Language</td><td>EN · FIL · local language</td><td>Shows which communities a product can actually reach.</td></tr>
+<tr><td>Access level</td><td>Public · Consortium · Internal</td><td>Prevents unreleased or sensitive material from leaking.</td></tr>
+<tr><td>Consent and safeguards</td><td>Photo consent · FPIC note · Sensitive location flag</td><td>Protects communities and Indigenous peoples; blocks publication if missing.</td></tr>
+<tr><td>Owner and review status</td><td>Name · Draft · In review · Cleared · Retired</td><td>Keeps the repository current and accountable.</td></tr>
+</tbody></table></div></div>
+
+<div class="rpanel" id="rp3" role="tabpanel" aria-labelledby="rt3" hidden>
+<div class="tmpl">
+<div class="doc"><h3>Lesson learned template</h3><p class="st"><span class="illus">Illustrative example</span></p><dl>
+<dt>Context</dt><dd>Where and when it happened, who was involved, and which indicator it relates to.</dd>
+<dt>What we did</dt><dd>Moved the community session to late afternoon, after the boats came in.</dd>
+<dt>What happened</dt><dd>[Attendance by sex, before and after, from the sign-in sheet.]</dd>
+<dt>Why we think so</dt><dd>[Facilitator notes and participant comments.]</dd>
+<dt>Do this next time</dt><dd>Ask about the working day before setting a time, and add the tip to the facilitator card.</dd>
+<dt>Evidence and consent</dt><dd>[Link to attendance sheet · consent status]</dd></dl></div>
+<div class="doc"><h3>Case study template</h3><p class="st"><span class="illus">Illustrative example</span></p><dl>
+<dt>Headline</dt><dd>Two municipalities, one watershed plan.</dd>
+<dt>The challenge</dt><dd>[One paragraph, in local terms.]</dd>
+<dt>What TRANSCEND and partners did</dt><dd>[Steps, dates, who led. Marine items credited to the marine partners.]</dd>
+<dt>What changed</dt><dd>[Result with number and source, tied to an indicator.]</dd>
+<dt>In their words</dt><dd>[Quote with name, role and written consent.]</dd>
+<dt>What others can take from it</dt><dd>[Two or three transferable points, linked to the toolkit module.]</dd></dl></div>
+</div></div>
+
+<div class="rpanel" id="rp4" role="tabpanel" aria-labelledby="rt4" hidden>
+<p class="sec-s" style="margin-bottom:.5rem">A repository only helps if people use it. These are the measures I would report to the Project Coordinating Team each quarter. There are no values here because this is a sample.</p>
+<div class="kpis">
+<div class="kpi"><b>Time to publish</b><span>Days from evidence brief to cleared record.</span></div>
+<div class="kpi"><b>Coverage</b><span>Share of results-framework indicators with at least one linked product.</span></div>
+<div class="kpi"><b>Reuse</b><span>Downloads and requests from LGUs, partners and consortium members.</span></div>
+<div class="kpi"><b>Language reach</b><span>Products available in Filipino and local languages.</span></div>
+<div class="kpi"><b>Freshness</b><span>Records past their review date.</span></div>
+<div class="kpi"><b>Consent complete</b><span>Records with consent and safeguards fields filled.</span></div>
+</div></div>
+</div></section>
+
+<details class="srcs" style="max-width:1200px;margin:0 auto 2rem;width:calc(100% - 10vw)"><summary>Sources and checks</summary>
+<ul class="src-list"><li><a href="https://www.conservation.org/press/conservation-international-s-germany-s-transcend-project-to-support-the-philippines-delivery-on-national-climate-and-biodiversity-commitments" target="_blank" rel="noopener">Conservation International: TRANSCEND announcement (22 May 2025)</a></li><li><a href="https://www.international-climate-initiative.com/en/project/transformative-actions-for-climate-and-ecological-protection-and-development-transcend-23-i-505-phl-g-transcend-ifp/" target="_blank" rel="noopener">IKI project page: TRANSCEND (23-I-505-PHL-G)</a></li><li><a href="https://www.climate.gov.ph/news/968" target="_blank" rel="noopener">Climate Change Commission: launch, convergence workshop and 1st PSC (Jan 2025)</a></li><li><a href="https://climate.gov.ph/news/1125" target="_blank" rel="noopener">Climate Change Commission: 2nd National TWG Conference (Jul 2026)</a></li><li><a href="https://ppdo.ormindoro.gov.ph/orientation-on-the-transcend-project-by-conservation-international-ci-philippines-at-un-habitat/" target="_blank" rel="noopener">Provincial Government of Oriental Mindoro: TRANSCEND orientation (11 Aug 2025)</a></li><li><a href="https://www.undp.org/node/613321" target="_blank" rel="noopener">UNDP: Philippines updated 2026 NDC</a></li>
+<li>Zone explanations are standard conservation science summarised for lay readers. In real work each technical note would come from the project’s technical advisors and be checked by them before use.</li>
+<li>Filipino and local-language lines are my own drafts and would be reviewed with community partners before print.</li></ul></details>
+<section class="tcx" aria-labelledby="tcxHeading"><div class="tcx-wrap"><div class="tcx-note"><p class="k">Process note</p><h2 id="tcxHeading">How I built this</h2><ul><li>Project facts come from the public pages linked above. I did not make up sites, targets or results. Where a format could not be filled from public sources, it is labelled illustrative.</li><li>In the interactive overview, every shape can be counted and traced to a public page. Shapes show counts only, never progress or results.</li><li>Each community guide is written for one reader and linked to one indicator, so the M&amp;E team can see what the product is for.</li><li>Marine and fisheries content is credited to Rare and the Foundation for the Philippine Environment, the partners who lead that work according to the public announcement.</li><li>In the project I would work in this order: evidence brief from the advisor, draft, technical check, gender and inclusion check, a read-aloud test with community members, then release.</li><li>Nothing here has been reviewed by TRANSCEND or its partners. The Filipino text is my own draft and would be checked with community partners before printing.</li></ul></div><aside class="tcx-disc" role="note" aria-label="Disclaimer"><p class="k">Disclaimer</p><p>Prepared as a <strong>sample for a job application</strong> to Conservation International Philippines (Communications &amp; Knowledge Management Officer, TRANSCEND Project). It is independent work by Timothy Castillon.</p><p>It is not an official Conservation International, GIZ, IKI or TRANSCEND product, and none of those organisations has reviewed or endorsed it. Their names are used only to identify the project and its public sources. Figures marked “illustrative” are placeholders, not project data.</p></aside></div></section><footer class="site"><p>© 2026 <span>Timothy Earl Mateo Castillon</span>. All rights reserved. Sample work prepared for the TRANSCEND Communications &amp; Knowledge Management Officer application.</p></footer><div id="obsTip" class="tip" role="tooltip"></div><script>
+const ZONES=[{"id": "ridge", "name": "Ridge forest", "nfil": "Kagubatan sa itaas", "c": "#2F6B4F", "x0": 0, "x1": 230, "tech": "Upland forest holds soil on steep slopes, stores carbon and feeds streams through the dry season. Clearing it raises landslide and flood risk downstream and releases stored carbon.", "tref": "Policy hook: KM-GBF restoration and conservation targets; the Philippines\u2019 updated NDC now counts forests (FOLU) in its mitigation target.", "en": "Think of the forest on the ridge as a sponge. It soaks up the rain and lets it out slowly into the streams. When the trees on a steep slope are cut, the water comes down all at once and carries the soil with it.", "fil": "Parang espongha ang kagubatan sa itaas. Sinasalo nito ang ulan at unti-unting pinapadaloy sa mga sapa. Kapag pinutol ang mga puno sa matarik na bahagi, sabay-sabay ang pagbaba ng tubig at tinatangay pati ang lupa.", "acten": "Ask your barangay or your people\u2019s organisation how your area can be included in the local forest protection plan.", "actfil": "Magtanong sa barangay o sa inyong samahan kung paano maisasama ang inyong lugar sa plano ng pagbabantay sa gubat.", "ind": "Hectares of forest under a community or LGU protection or restoration plan", "mov": "Adopted plan, GIS boundary map, patrol or monitoring logs", "gender": "Record who joins forest patrols and who sits on the planning table, by sex and by Indigenous community."}, {"id": "farm", "name": "Farms & agroforestry", "nfil": "Mga sakahan", "c": "#9A8A2F", "x0": 230, "x1": 430, "tech": "Trees grown among crops (agroforestry) reduce erosion, shade crops and add income streams, and ease pressure on the forest edge.", "tref": "Policy hook: National Adaptation Plan (agriculture and food security), sustainable land management in local plans.", "en": "When trees are planted between crops, such as cacao, coffee or fruit trees, the soil stays in place, the crops get shade, and the farm earns a little more. A healthier farm also means less need to clear new land at the forest edge.", "fil": "Kapag may mga puno sa pagitan ng mga pananim, gaya ng kakaw, kape o mga namumunga, hindi basta natatangay ang lupa, may lilim ang tanim, at may dagdag pang kita. Kapag maayos ang sakahan, hindi na kailangang magbukas ng bagong lupa sa gubat.", "acten": "Join a farmer field session and bring your questions about soil and yield.", "actfil": "Sumama sa farmer field session at dalhin ang inyong mga tanong tungkol sa lupa at ani.", "ind": "Households practising agroforestry or sustainable land management", "mov": "Membership list, farm plot visit checklist, before-and-after photos with consent", "gender": "Check that sessions run at times women farmers can attend, and count joint land-use decisions, not only title holders."}, {"id": "river", "name": "Rivers & watersheds", "nfil": "Mga ilog at watershed", "c": "#2A7FA8", "x0": 430, "x1": 600, "tech": "A watershed links upland land use to coastal water quality. Planning at watershed scale lets LGUs coordinate across municipal boundaries.", "tref": "Policy hook: Local Climate Change Action Plans, provincial climate risk diagnostics, ridge-to-reef planning across LGUs.", "en": "The river ties the mountains to the sea. Silt, trash and chemicals from upstream end up on the coast. Towns upstream and downstream get better results when they plan together.", "fil": "Ang ilog ang nag-uugnay sa kabundukan at sa dagat. Ang putik, basura at kemikal mula sa itaas ay napupunta rin sa baybayin. Mas maganda ang resulta kapag nagpaplano nang magkakasama ang mga bayan sa itaas at sa ibaba.", "acten": "Ask your LGU whether your area is covered by a watershed or climate action plan, and how you can give input.", "actfil": "Itanong sa inyong LGU kung kasama ang inyong lugar sa plano para sa watershed o sa climate action, at paano kayo makapagbibigay ng mungkahi.", "ind": "LGU plans that integrate watershed and climate risk information", "mov": "Council resolution or approved plan, planning workshop attendance records", "gender": "Use sex-disaggregated risk data and invite women\u2019s groups and barangay health workers to risk-mapping sessions."}, {"id": "mangrove", "name": "Mangroves & coast", "nfil": "Bakawan at baybayin", "c": "#1F7A72", "x0": 600, "x1": 760, "tech": "Mangroves slow waves and storm surge, trap sediment, store carbon in their soils and serve as nurseries for fish and crabs.", "tref": "Policy hook: coastal ecosystem-based adaptation; marine and fisheries work in TRANSCEND is led by Rare and the Foundation for the Philippine Environment.", "en": "Mangroves are the first line of defence on the coast. Their roots slow the waves and storm surge, and young fish and crabs grow up in their shelter. Looking after them protects homes and fishing livelihoods.", "fil": "Ang bakawan ang unang sasalo sa along dala ng bagyo. Pinapahina ng mga ugat nito ang alon, at dito rin lumalaki ang mga batang isda at alimango. Kapag naalagaan ang bakawan, protektado ang mga bahay at ang kabuhayan sa pangingisda.", "acten": "Take part in mangrove monitoring and planting, and make sure the right species goes in the right place.", "actfil": "Makilahok sa pagbabantay at pagtatanim ng bakawan, at siguraduhing tamang uri ang itinatanim sa tamang lugar.", "ind": "Hectares of mangrove under protection or rehabilitation, with survival monitoring", "mov": "Community monitoring forms, LGU records, photo points", "gender": "Women often gather shellfish and crabs here. Include them in monitoring and in setting the rules."}, {"id": "reef", "name": "Reefs & seagrass", "nfil": "Bahura at seagrass", "c": "#D9674A", "x0": 760, "x1": 1000, "tech": "Coral reefs and seagrass beds shelter fish, buffer waves and support fisheries. Well-managed marine protected areas let fish stocks recover.", "tref": "Policy hook: KM-GBF area-based conservation; CI and Rare began training on managing marine protected areas (public IKI project page).", "en": "Reefs and seagrass are where many fish breed and grow up. When a marine protected area is well managed, fish stocks recover and spill over into nearby fishing grounds, so protecting a small area can lift the catch for everyone.", "fil": "Dito nangingitlog at lumalaki ang maraming isda. Kapag maayos ang pamamahala sa marine protected area (MPA), dumarami at lumalaki ang isda, at lumalabas din ito sa mga karatig na pangisdaan. Kaya kahit maliit na lugar ang binabantayan, nakakatulong ito sa buong huli.", "acten": "Attend the fisherfolk consultation on your town\u2019s MPA and tell the team where and when you fish.", "actfil": "Dumalo sa konsultasyon ng mga mangingisda tungkol sa MPA ng inyong bayan at sabihin kung saan at kailan kayo nangingisda.", "ind": "Marine protected areas with a management effectiveness assessment completed", "mov": "Assessment report, management plan, enforcement and patrol records", "gender": "Count women in fisherfolk associations and in MPA management boards, not just boat owners."}], MODS=[{"code": "M1", "t": "Ridge-to-Reef in one hour", "a": ["community", "lgu", "partner"], "mins": 60, "fmt": "Flipchart story + facilitator card", "lang": "EN \u00b7 FIL \u00b7 local", "me": "Awareness baseline", "mat": "6-page flipchart, facilitator card, attendance sheet"}, {"code": "M2", "t": "Forests, farms and the water we share", "a": ["community", "lgu"], "mins": 90, "fmt": "Field session guide + 2-page handout", "lang": "EN \u00b7 FIL \u00b7 local", "me": "Agroforestry / forest plans", "mat": "Handout, transect walk checklist, plot form"}, {"code": "M3", "t": "Mangroves, reefs and fisheries", "a": ["community", "lgu"], "mins": 90, "fmt": "Role-play cards + MPA explainer", "lang": "EN \u00b7 FIL \u00b7 local", "me": "MPA and mangrove indicators", "mat": "Role-play cards, MPA map template, monitoring form"}, {"code": "M4", "t": "Reading climate risk in our plans", "a": ["lgu", "partner"], "mins": 120, "fmt": "Workshop deck + worksheet", "lang": "EN \u00b7 FIL", "me": "LGU plans integrating risk", "mat": "Deck, risk worksheet, LCCAP checklist"}, {"code": "M5", "t": "Gender and inclusion in conservation", "a": ["community", "lgu", "partner"], "mins": 75, "fmt": "Discussion cards + checklist", "lang": "EN \u00b7 FIL \u00b7 local", "me": "Sex-disaggregated participation", "mat": "Discussion cards, inclusion checklist, sign-in form with sex and IP fields"}, {"code": "M6", "t": "Telling our own story", "a": ["community", "partner"], "mins": 90, "fmt": "Mentoring pack: photo, voice, short post", "lang": "EN \u00b7 FIL", "me": "Stories and case studies produced", "mat": "Consent form, story prompts, phone-photo tips"}], RECS=[{"ty": "Milestone", "t": "Convergence workshop and first Project Steering Committee meeting", "d": "Workshop on 13 January 2025 aligned project goals with government priorities; the PSC met on 14 January 2025 and members adopted a joint vision statement.", "land": "National", "theme": "Governance", "date": "Jan 2025", "acc": "public", "lang": "EN", "st": "Public record", "src": "https://www.climate.gov.ph/news/968", "c": "#002147"}, {"ty": "Milestone", "t": "TRANSCEND orientation for five Oriental Mindoro provincial offices", "d": "Planning, environment, disaster risk, agriculture and cooperatives offices met at the Provincial Capitol, Calapan City on 11 August 2025.", "land": "Southern Luzon", "theme": "Governance", "date": "Aug 2025", "acc": "public", "lang": "EN \u00b7 FIL", "st": "Public record", "src": "https://ppdo.ormindoro.gov.ph/orientation-on-the-transcend-project-by-conservation-international-ci-philippines-at-un-habitat/", "c": "#002147"}, {"ty": "Milestone", "t": "Provincial Climate Risk Diagnostics training: Oriental Mindoro, Iloilo, Misamis Oriental", "d": "UN-Habitat began technical support for three provinces; completed assessments are meant to feed ecosystem-based adaptation plans.", "land": "All three", "theme": "Adaptation", "date": "2025", "acc": "public", "lang": "EN", "st": "Public record", "src": "https://www.international-climate-initiative.com/en/project/transformative-actions-for-climate-and-ecological-protection-and-development-transcend-23-i-505-phl-g-transcend-ifp/", "c": "#002147"}, {"ty": "Milestone", "t": "2nd National Technical Working Group Conference", "d": "Project moved from planning to action; LGUs began aligning development plans with national strategies.", "land": "National", "theme": "Governance", "date": "Jul 2026", "acc": "public", "lang": "EN", "st": "Public record", "src": "https://climate.gov.ph/news/1125", "c": "#002147"}, {"ty": "Toolkit", "t": "M1 Ridge-to-Reef in one hour: flipchart and facilitator card", "d": "Six-page flipchart story with facilitator card. Filipino and local-language versions reviewed by partners before release.", "land": "All three", "theme": "Biodiversity", "date": "Sample", "acc": "public", "lang": "EN \u00b7 FIL", "st": "Illustrative", "c": "#2F6B4F"}, {"ty": "Toolkit", "t": "M5 Gender and inclusion: discussion cards and checklist", "d": "Discussion cards and a sign-in form that records sex and Indigenous identity with consent.", "land": "All three", "theme": "Gender", "date": "Sample", "acc": "consortium", "lang": "EN \u00b7 FIL", "st": "Illustrative", "c": "#2F6B4F"}, {"ty": "Lesson learned", "t": "Hold community sessions around fishing and farming hours", "d": "Attendance, especially among women, tends to be better when sessions fit around the daily work routine. Record the tip in the facilitator card.", "land": "Western Visayas", "theme": "Participation", "date": "Sample", "acc": "consortium", "lang": "EN", "st": "Illustrative", "c": "#9A8A2F"}, {"ty": "Lesson learned", "t": "Pre-test every handout with five community members", "d": "Reading a draft aloud to a few community members catches words that mean something different locally, before anything is printed.", "land": "Northern Mindanao", "theme": "Communication", "date": "Sample", "acc": "internal", "lang": "EN", "st": "Illustrative", "c": "#9A8A2F"}, {"ty": "Case study", "t": "A watershed plan agreed across two municipalities", "d": "Template filled with placeholder text: context, what was done, what changed, evidence link and consent status.", "land": "Western Visayas", "theme": "Governance", "date": "Sample", "acc": "public", "lang": "EN \u00b7 FIL", "st": "Illustrative", "c": "#2A7FA8"}, {"ty": "Case study", "t": "Fisherfolk and LGU co-design a marine protected area rule", "d": "Template filled with placeholder text, to be completed with the marine partners and verified in the field.", "land": "Southern Luzon", "theme": "Marine", "date": "Sample", "acc": "public", "lang": "EN \u00b7 FIL", "st": "Illustrative", "c": "#2A7FA8"}, {"ty": "Policy brief", "t": "What local results say about NDC and NAP delivery: one page for national agencies", "d": "Evidence note linking site results to national commitments. Built with the Policy Senior Manager and technical advisors.", "land": "National", "theme": "Policy", "date": "Sample", "acc": "consortium", "lang": "EN", "st": "Illustrative", "c": "#ab7d2c"}, {"ty": "Event report", "t": "Community mobilization workshop: summary, attendance and next steps", "d": "Two-page report with sex-disaggregated attendance, photos with consent and follow-up actions.", "land": "Northern Mindanao", "theme": "Participation", "date": "Sample", "acc": "internal", "lang": "EN", "st": "Illustrative", "c": "#6a707a"}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let lang='en', zid='ridge';
+/* ---- transect ---- */
+const land=[[0,150],[60,92],[120,52],[200,96],[230,118],[300,150],[430,172],[520,180],[600,190],[660,200]];
+const seabed=[[660,200],[700,214],[760,238],[800,252],[900,263],[1000,270]];
+function yAt(pts,x){for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];if(x>=a[0]&&x<=b[0]){const t=(x-a[0])/(b[0]-a[0]||1);return a[1]+t*(b[1]-a[1])}}return pts[pts.length-1][1]}
+function prof(x0,x1){const out=[];const pts=x0<660?land:seabed;const all=land.concat(seabed.slice(1));
+  const xs=new Set([x0,x1]);all.forEach(p=>{if(p[0]>x0&&p[0]<x1)xs.add(p[0])});[...xs].sort((a,b)=>a-b).forEach(x=>{out.push([x,yAt(x<=660?land:seabed,x)])});return out}
+function poly(z){const p=prof(z.x0,z.x1);const pts=p.concat([[z.x1,310],[z.x0,310]]);return pts.map(q=>q.join(',')).join(' ')}
+function build(){
+ let s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3F8"/><stop offset="1" stop-color="#FBF7EC"/></linearGradient></defs>';
+ s+='<rect width="1000" height="310" fill="url(#sky)"/><circle cx="880" cy="60" r="26" fill="#F3D58A" opacity=".9"/>';
+ s+='<rect x="640" y="200" width="360" height="110" fill="#BFDDEB"/><path d="M640 200 H1000" stroke="#7FB6D1" stroke-width="2"/>';
+ ZONES.forEach(z=>{
+  s+=`<g class="zone" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.name}"><polygon class="shape" points="${poly(z)}" fill="${z.c}"/>`;
+  s+=deco(z);
+  const cx=(z.x0+z.x1)/2, ty=z.id==='reef'||z.id==='mangrove'?292:290;
+  s+=`<text x="${cx}" y="${ty}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">${z.name}</text></g>`;
+ });
+ s+='<path d="M150 92 C230 120 300 150 380 160 S520 178 640 200" fill="none" stroke="#8FD0EA" stroke-width="5" stroke-linecap="round" opacity=".95" pointer-events="none"/>';
+ s+='<g pointer-events="none" font-family="Space Mono,monospace" font-size="10" fill="#0b1420" opacity=".55"><text x="12" y="20">RIDGE</text><text x="965" y="20" text-anchor="end">REEF</text></g>';
+ $('#svg').innerHTML=s;
+}
+function tree(x,y,c){return `<polygon points="${x},${y-16} ${x-7},${y} ${x+7},${y}" fill="${c}"/><rect x="${x-1}" y="${y}" width="2" height="4" fill="#4b3a2a"/>`}
+function deco(z){let s='';
+ if(z.id==='ridge'){[[40,130],[70,104],[100,90],[135,76],[165,96],[195,112],[55,145],[125,100],[180,118]].forEach(p=>s+=tree(p[0],p[1],'#173f2d'))}
+ if(z.id==='farm'){for(let i=0;i<5;i++){const x=250+i*34,y=yAt(land,x+10)+8;s+=`<rect x="${x}" y="${y}" width="26" height="9" fill="#C9BE67" opacity=".9"/>`;s+=tree(x+13,y,'#556b2f')}
+  s+=`<rect x="395" y="${yAt(land,400)-10}" width="14" height="10" fill="#e7dcc4"/><polygon points="393,${yAt(land,400)-10} 402,${yAt(land,400)-18} 411,${yAt(land,400)-10}" fill="#9b4b36"/>`}
+ if(z.id==='river'){[[455,0],[500,0],[545,0],[580,0]].forEach(p=>{const y=yAt(land,p[0])-1;s+=`<rect x="${p[0]}" y="${y-9}" width="13" height="9" fill="#efe6d0"/><polygon points="${p[0]-2},${y-9} ${p[0]+6.5},${y-17} ${p[0]+15},${y-9}" fill="#9b4b36"/>`})}
+ if(z.id==='mangrove'){[[610,190],[625,194],[640,198],[655,199],[670,203],[690,208],[705,212],[722,218],[740,226]].forEach(p=>{s+=`<path d="M${p[0]} ${p[1]-14} q-8 4 -6 14 h12 q2 -10 -6 -14z" fill="#0f5a4f"/><path d="M${p[0]-5} ${p[1]} l-3 8 M${p[0]} ${p[1]} v9 M${p[0]+5} ${p[1]} l3 8" stroke="#0f5a4f" stroke-width="1.4"/>`})}
+ if(z.id==='reef'){[[790,250],[820,255],[850,258],[880,261],[915,263],[950,266],[975,268]].forEach((p,i)=>{s+=`<path d="M${p[0]} ${p[1]} q-6 -14 0 -22 q4 8 8 0 q6 8 0 22z" fill="${i%2?'#F0A08A':'#B8432B'}"/>`});
+  s+='<ellipse cx="850" cy="232" rx="9" ry="4" fill="#fff" opacity=".9"/><polygon points="859,232 866,228 866,236" fill="#fff" opacity=".9"/><ellipse cx="915" cy="244" rx="8" ry="3.5" fill="#fff" opacity=".8"/><polygon points="923,244 929,241 929,247" fill="#fff" opacity=".8"/><path d="M770 252 q6 -10 12 0 M776 252 q6 -14 12 0" stroke="#2a7a4f" stroke-width="2" fill="none"/>'}
+ return s}
+function pick(id){zid=id;const z=ZONES.find(q=>q.id===id);
+ $$('.zone').forEach(g=>{g.classList.toggle('on',g.dataset.z===id);g.classList.toggle('dim',g.dataset.z!==id)});
+ $$('.ztab').forEach(b=>b.setAttribute('aria-selected',b.dataset.z===id));
+ const l=lang;
+ $('#pTech').style.setProperty('--zc',z.c);$('#pMe').style.setProperty('--zc',z.c);
+ $('#pTech').innerHTML=`<p class="k">Technical note · ${z.name}</p><h3>Technical note</h3><p>${z.tech}</p><div class="mini"><b>Policy link</b><span>${z.tref}</span></div>`;
+ $('#pGuide').innerHTML=`<p class="k">Community guide · ${l==='en'?'English':'Filipino'}</p><h3 style="color:#fff">${l==='en'?z.name:z.nfil}</h3><p>${l==='en'?z.en:z.fil}</p><div class="act"><b>${l==='en'?'What you can do':'Ano ang puwede ninyong gawin'}:</b> ${l==='en'?z.acten:z.actfil}</div>`;
+ $('#pMe').innerHTML=`<p class="k">M&amp;E link <span class="illus">Illustrative</span></p><h3>How the project would track it</h3><div class="mini" style="border:0;margin:0;padding:0"><b>Indicator</b><span>${z.ind}</span></div><div class="mini"><b>Means of verification</b><span>${z.mov}</span></div><div class="mini"><b>Gender and inclusion check</b><span>${z.gender}</span></div>`;
+}
+build();
+$('#ztabs').innerHTML=ZONES.map(z=>`<button class="ztab" role="tab" data-z="${z.id}" style="--c:${z.c}" aria-selected="false"><i></i>${z.name}</button>`).join('');
+$$('.zone').forEach(g=>{g.addEventListener('click',()=>pick(g.dataset.z));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.z)}})});
+$$('.ztab').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.z)));
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;$$('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick(zid)}));
+pick('ridge');
+/* ---- toolkit ---- */
+const AUD={community:'Communities',lgu:'LGU staff',partner:'Partners'};
+$('#mods').innerHTML=MODS.map(m=>`<article class="card mod" data-a="${m.a.join(' ')}" data-c="${m.code}"><span class="code">${m.code} · ${m.mins} MIN</span><h3>${m.t}</h3><p>${m.fmt}</p><div class="meta">${m.a.map(a=>`<span class="tag">${AUD[a]}</span>`).join('')}<span class="tag">${m.lang}</span></div><p style="font-size:.78rem;color:var(--muted)">M&amp;E hook: ${m.me}</p><label><input type="checkbox" value="${m.code}"> Add to session plan</label></article>`).join('');
+let aud='all';
+function plan(){const sel=$$('#mods input:checked').map(i=>MODS.find(m=>m.code===i.value));const t=sel.reduce((a,m)=>a+m.mins,0);
+ $('#bMin').textContent=t+' min';$('#bSub').textContent=sel.length?`${sel.length} module${sel.length>1?'s':''} · about ${(t/60).toFixed(1)} hours with breaks not included`:'Tick one or more modules to build a plan.';
+ $('#bList').innerHTML=sel.length?sel.map(m=>`<li><b>${m.code}</b> ${m.mat}</li>`).join(''):'<li>Nothing selected yet</li>';
+ $$('.mod').forEach(c=>c.classList.toggle('sel',c.querySelector('input').checked))}
+$$('#mods input').forEach(i=>i.addEventListener('change',plan));
+$$('.filters [data-a]').forEach(b=>b.addEventListener('click',()=>{aud=b.dataset.a;$$('.filters [data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.mod').forEach(c=>c.classList.toggle('hide',aud!=='all'&&!c.dataset.a.split(' ').includes(aud)))}));
+/* ---- repository ---- */
+const uniq=k=>[...new Set(RECS.map(r=>r[k]))];
+uniq('ty').forEach(v=>$('#fType').insertAdjacentHTML('beforeend',`<option>${v}</option>`));
+uniq('land').forEach(v=>$('#fLand').insertAdjacentHTML('beforeend',`<option>${v}</option>`));
+const ACC={public:'Public · Drupal',consortium:'Consortium · SharePoint',internal:'Internal · SharePoint'};
+function recs(){const q=$('#q').value.trim().toLowerCase(),t=$('#fType').value,l=$('#fLand').value,a=$('#fAcc').value;
+ const list=RECS.filter(r=>(!t||r.ty===t)&&(!l||r.land===l)&&(!a||r.acc===a)&&(!q||(r.t+' '+r.d+' '+r.theme+' '+r.land+' '+r.ty).toLowerCase().includes(q)));
+ $('#count').textContent=`${list.length} of ${RECS.length} records`;
+ $('#recs').innerHTML=list.length?list.map(r=>`<article class="rec" style="--rc:${r.c}"><div class="ty">${r.ty}</div><div><h4>${r.t}</h4><p>${r.d}</p><div class="m"><span class="tag">${r.land}</span><span class="tag">${r.theme}</span><span class="tag">${r.lang}</span>${r.st==='Illustrative'?'<span class="illus" style="margin:0">Illustrative</span>':'<span class="tag" style="background:#e3f0e8;color:#1f5a3d">Public record</span>'}</div></div><div class="side"><span class="acc ${r.acc}">${ACC[r.acc]}</span><span>${r.date}</span>${r.src?`<a href="${r.src}" target="_blank" rel="noopener" style="color:var(--sage);text-decoration:underline">Source</a>`:''}</div></article>`).join(''):'<p class="count">No records match. Try a broader search.</p>'}
+['#q','#fType','#fLand','#fAcc'].forEach(s=>$(s).addEventListener('input',recs));recs();
+$$('.rtab').forEach(b=>b.addEventListener('click',()=>{$$('.rtab').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on})}));
+
+(function(){
+const canvas=document.getElementById('obsCanvas'),ctx=canvas.getContext('2d');
+const btn=document.getElementById('synthBtn'),cap=document.getElementById('statusCaption'),pills=[...document.querySelectorAll('.pillgrp button')];
+const tip=document.getElementById('obsTip');
+const W=1280,H=680;let dpr=1,merged=false,prog=0,filt='all',hover=null,t=0;
+const G={gov:'#002147',fund:'#ab7d2c',cons:'#2A7FA8',supp:'#1F7A72'};
+const ORGS=[
+ ['gov','Climate Change Commission (CCC)','Government partner','Co-chaired the first Project Steering Committee meeting in January 2025 with DENR.'],
+ ['gov','Department of Environment and Natural Resources (DENR)','Government partner','Co-chaired the first Project Steering Committee meeting. Works with the Biodiversity Management Bureau.'],
+ ['gov','Department of Finance','Government partner','Listed as a political partner on the IKI project page.'],
+ ['gov','Department of Trade and Industry (DTI)','Government partner','Listed as a political partner on the IKI project page.'],
+ ['gov','Department of Transportation (DOTr)','Government partner','Listed as a political partner on the IKI project page.'],
+ ['gov','National Economic and Development Authority (NEDA)','Government partner','Listed as a political partner on the IKI project page.'],
+ ['gov','Dept. of Human Settlements and Urban Development (DHSUD)','Government partner','Listed as a political partner on the IKI project page.'],
+ ['fund','Federal Ministry for Economic Affairs and Climate Action (BMWK)','German government · funder side','Took part in the January 2025 Steering Committee meeting. IKI is Germany’s International Climate Initiative.'],
+ ['fund','Federal Ministry for the Environment (BMUV)','German government · funder side','Took part in the January 2025 Steering Committee meeting.'],
+ ['fund','Zukunft – Umwelt – Gesellschaft (ZUG)','IKI programme management','Responsible for IKI programme management, per the Climate Change Commission.'],
+ ['cons','GIZ','Consortium · implementing organisation','Named as the implementing organisation on the IKI project page.'],
+ ['cons','Conservation International Philippines (CIPFI)','Consortium','Leads the land-based work, per the 2025 CI announcement.'],
+ ['cons','Rare','Consortium','Leads marine and fisheries work together with the Foundation for the Philippine Environment.'],
+ ['cons','UN-Habitat','Consortium','Began technical support for Oriental Mindoro, Iloilo and Misamis Oriental on Provincial Climate Risk Diagnostics.'],
+ ['cons','UNIDO','Consortium','Named as a consortium member on the Climate Change Commission page.'],
+ ['supp','Foundation for the Philippine Environment','Supporting partner','Leads marine and fisheries work with Rare, per the 2025 CI announcement.'],
+ ['supp','UP Center for Women’s and Gender Studies','Supporting partner','Listed as an implementing partner on the IKI project page.'],
+ ['supp','Institute for Climate and Sustainable Cities (iCSC)','Supporting partner','Listed as an implementing partner on the IKI project page.'],
+ ['supp','Clean Air Asia','Supporting partner','Listed as an implementing partner on the IKI project page.'],
+ ['supp','International Council on Clean Transportation','Supporting partner','Listed as an implementing partner on the IKI project page.'],
+ ['supp','Climate Analytics','Supporting partner','Listed as an implementing partner on the IKI project page.'],
+ ['supp','Wuppertal Institute','Supporting partner','Listed as an implementing partner on the IKI project page.']];
+const P=[
+ {id:'partners',kicker:'WHO IS AT THE TABLE · IKI AND CCC PAGES',title:'Who is at the table?',subtitle:'Organisations named on public project pages',metric:'7 government · 3 funder side · 5 consortium · 7 supporting',desc:'Each shape is one organisation named on the public IKI project page or the Climate Change Commission launch article.',cx:330,cy:255,core:48,coreLabel:'22 orgs',coreSub:'named publicly',lab:{x:0,y:-185},align:'center',counts:[6,7,9]},
+ {id:'ndc',kicker:'CLIMATE · PHILIPPINE NDC 2025–2035',title:'What does the NDC ask?',subtitle:'1 shape = 1% of projected business-as-usual emissions',metric:'7% domestic · 68% with support · 25% remains',desc:'The updated NDC commits to a 75% net reduction and/or avoidance against projected business-as-usual emissions for 2025–2035. Forests (FOLU) are included for the first time.',cx:950,cy:265,core:41,coreLabel:'75%',coreSub:'2025–2035',lab:{x:0,y:-195},align:'center',counts:[24,34,42]},
+ {id:'gbf',kicker:'BIODIVERSITY · KUNMING-MONTREAL GBF',title:'What does the framework ask by 2030?',subtitle:'1 shape = 1% · two global goals for 2030',metric:'30% conserved · 30% under restoration',desc:'Target 3 asks for at least 30% of land, inland waters, coasts and oceans to be effectively conserved. Target 2 asks for at least 30% of degraded ecosystems to be under restoration.',cx:640,cy:485,core:34,coreLabel:'2030',coreSub:'global goals',lab:{x:-600,y:85},align:'left',
+  bands:[{k:'t3',label:'Target 3 · conserve',v:'30% of land, waters and seas',count:30,r:70,color:'#9A8A2F',cite:'Kunming-Montreal GBF Target 3: at least 30% of terrestrial, inland water, coastal and marine areas effectively conserved and managed by 2030.'},{k:'t2',label:'Target 2 · restore',v:'30% of degraded ecosystems',count:30,r:98,color:'#D9674A',cite:'Kunming-Montreal GBF Target 2: at least 30% of degraded terrestrial, inland water, coastal and marine ecosystems under effective restoration by 2030.'}]}];
+const BEAMS=[
+ {p0:{x:470,y:190},p1:{x:640,y:105},p2:{x:815,y:195},q:'Turning commitments into local action',c:'The Climate Change Commission describes TRANSCEND as turning national climate and biodiversity commitments into action, including help for LGUs to line up their plans with national strategies.'},
+ {p0:{x:375,y:398},p1:{x:425,y:478},p2:{x:492,y:494},q:'Sites feed the 2030 biodiversity goals',c:'TRANSCEND aims to protect key biodiversity areas and supports the Kunming-Montreal framework, according to the 2025 CI announcement.'},
+ {p0:{x:788,y:494},p1:{x:858,y:474},p2:{x:908,y:398},q:'Forests now count in the NDC',c:'The updated NDC includes forestry and other land use (FOLU) in its mitigation target for the first time, with forest protection, reforestation and agroforestry among the measures.'}];
+const PROBES=[
+ {label:'Provincial Climate Risk Diagnostics',kicker:'UN-HABITAT TOOL',metric:'Oriental Mindoro · Iloilo · Misamis Oriental',desc:'UN-Habitat began technical support in these three provinces. Completed assessments are meant to help local authorities prepare ecosystem-based adaptation plans.',bx:150,by:460,rx:16,ry:10,sp:.5,ph:5.2},
+ {label:'Project Steering Committee',kicker:'GOVERNANCE',metric:'Co-chaired by CCC and DENR',desc:'The committee met for the first time on 14 January 2025 and adopted a joint vision statement.',bx:640,by:282,rx:22,ry:11,sp:.6,ph:2.4}];
+const pr=[];
+function build(){
+ const p0=P[0];let c=0;
+ p0.counts.forEach((n,ri)=>{const r=p0.core+22+ri*23,step=Math.PI*2/n,st=-Math.PI/2+(ri%2?step/2:0);
+  for(let i=0;i<n;i++){const o=ORGS[c++],th=st+i*step,sr=112+ri*17,sth=th;
+   pr.push({pid:'partners',color:G[o[0]],label:o[1],unit:o[2],cite:o[3],kicker:p0.kicker,hx:p0.cx+Math.cos(th)*r,hy:p0.cy+Math.sin(th)*r,ha:th+Math.PI/2,sx:640+Math.cos(sth)*sr,sy:340+Math.sin(sth)*sr,sa:sth+Math.PI/2,x:0,y:0,a:0,size:1.05})}});
+ const n=P[1],segs=[['#2F6B4F',7,'Domestic effort (unconditional)','1% of projected emissions. Pursued mainly with domestic resources, up from 2.71% in the 2021 NDC.'],['#5FA8C8',68,'Needs international support (conditional)','1% of projected emissions. Depends on climate finance, technology transfer and capacity-building.'],['#c3c8ce',25,'Emissions that remain','1% of projected business-as-usual emissions that the 75% target does not cover.']];
+ const list=[];segs.forEach(s=>{for(let i=0;i<s[1];i++)list.push(s)});c=0;
+ n.counts.forEach((k,ri)=>{const r=n.core+22+ri*23,step=Math.PI*2/k,st=-Math.PI/2+(ri%2?step/2:0);
+  for(let i=0;i<k;i++){const s=list[c++],th=st+i*step,sr=190+ri*17,sth=th+.14;
+   pr.push({pid:'ndc',color:s[0],label:s[2],unit:s[3],cite:'Philippine updated NDC: 75% net reduction and/or avoidance against projected 2025–2035 business-as-usual emissions; 7% unconditional, 68% conditional (UNDP summary, November 2026).',kicker:n.kicker,hx:n.cx+Math.cos(th)*r,hy:n.cy+Math.sin(th)*r,ha:th+Math.PI/2,sx:640+Math.cos(sth)*sr,sy:340+Math.sin(sth)*sr,sa:sth+Math.PI/2,x:0,y:0,a:0,size:1})}});
+ const g=P[2];g.bands.forEach((b,bi)=>{const step=Math.PI*2/b.count;for(let i=0;i<b.count;i++){const th=-Math.PI/2+i*step,sr=62+bi*20;
+  pr.push({pid:'gbf',color:b.color,label:b.label+' ('+b.v+')',unit:'1 shape = 1% of the area covered by the target',cite:b.cite,kicker:g.kicker,hx:g.cx+Math.cos(th)*b.r,hy:g.cy+Math.sin(th)*b.r,ha:th+Math.PI/2,sx:640+Math.cos(th)*sr,sy:340+Math.sin(th)*sr,sa:th+Math.PI/2,x:0,y:0,a:0,size:.95})}});
+}
+build();
+function rs(){dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr}
+addEventListener('resize',rs);rs();
+const lerp=(a,b,k)=>a+(b-a)*k,ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function curved(text,p0,p1,p2,off,al){if(al<.02)return;ctx.save();ctx.globalAlpha=al;ctx.font='italic 400 13.5px "DM Serif Display",Georgia,serif';ctx.fillStyle='#26323B';ctx.textAlign='center';ctx.textBaseline='middle';
+ const pts=[];let L=0,pv=p0;for(let i=0;i<=60;i++){const k=i/60,m=1-k,x=m*m*p0.x+2*m*k*p1.x+k*k*p2.x,y=m*m*p0.y+2*m*k*p1.y+k*k*p2.y;L+=Math.hypot(x-pv.x,y-pv.y);pts.push({x,y,l:L});pv={x,y}}
+ let cur=(L-ctx.measureText(text).width)/2;
+ for(const ch of text){const w=ctx.measureText(ch).width,td=cur+w/2;let i=1;while(i<pts.length-1&&pts[i].l<td)i++;const a=pts[i-1],b=pts[i],r=b.l===a.l?0:(td-a.l)/(b.l-a.l);
+  ctx.save();ctx.translate(lerp(a.x,b.x,r),lerp(a.y,b.y,r));ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));ctx.fillText(ch,0,off);ctx.restore();cur+=w}ctx.restore()}
+function prism(x,y,ang,col,sc,al,hl){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.scale(sc,sc);ctx.globalAlpha=al;ctx.beginPath();ctx.moveTo(0,-10.5);ctx.lineTo(5.2,1.5);ctx.lineTo(0,7.5);ctx.lineTo(-5.2,1.5);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.lineWidth=hl?1.8:1.05;ctx.strokeStyle=hl?'#0b1420':'#f4f2ee';ctx.stroke();ctx.beginPath();ctx.moveTo(0,-8.5);ctx.lineTo(0,5.5);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=.7;ctx.stroke();ctx.restore()}
+function core(cx,cy,r,a,b,al){if(al<.02)return;ctx.save();ctx.globalAlpha=al;const h=ctx.createRadialGradient(cx,cy,r*.4,cx,cy,r*1.45);h.addColorStop(0,'rgba(226,161,54,.25)');h.addColorStop(1,'rgba(226,161,54,0)');ctx.fillStyle=h;ctx.beginPath();ctx.arc(cx,cy,r*1.45,0,7);ctx.fill();
+ const g=ctx.createRadialGradient(cx-r*.25,cy-r*.25,4,cx,cy,r);g.addColorStop(0,'#F5C96B');g.addColorStop(.68,'#e2c68c');g.addColorStop(1,'#C47E22');ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle='#f4f2ee';ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,r-5.5,0,7);ctx.lineWidth=.75;ctx.strokeStyle='rgba(11,20,32,.25)';ctx.stroke();
+ ctx.fillStyle='#0b1420';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 11.9px "Space Mono",monospace';ctx.fillText(a,cx,cy-6);ctx.font='500 9.5px "Inter",sans-serif';ctx.fillStyle='rgba(11,20,32,.82)';ctx.fillText(b,cx,cy+8);ctx.restore()}
+function sat(x,y,hd,label,hv){ctx.save();ctx.translate(x,y);const pu=(Math.sin(t*2.4+x*.02)+1)*.5;ctx.beginPath();ctx.arc(0,0,14+pu*5,0,7);ctx.strokeStyle='rgba(171,125,44,'+(.28-pu*.18)+')';ctx.lineWidth=1;ctx.stroke();ctx.save();ctx.rotate(hd);ctx.fillStyle=hv?'#2B8A8E':'#1D5D8F';ctx.strokeStyle='#0b1420';ctx.lineWidth=1.1;
+ ctx.beginPath();ctx.roundRect(-18,-4.5,10,9,1.5);ctx.fill();ctx.stroke();ctx.beginPath();ctx.roundRect(8,-4.5,10,9,1.5);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,5.2,0,7);ctx.fillStyle='#e2c68c';ctx.fill();ctx.strokeStyle='#0b1420';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
+ ctx.font=(hv?'700':'400')+' 9.5px "Space Mono",monospace';const tw=ctx.measureText(label).width,bw=tw+14;ctx.fillStyle=hv?'#0b1420':'rgba(244,242,238,.9)';ctx.strokeStyle=hv?'#0b1420':'rgba(11,20,32,.2)';ctx.lineWidth=.9;ctx.beginPath();ctx.roundRect(-bw/2,13,bw,18,9);ctx.fill();ctx.stroke();ctx.fillStyle=hv?'#f4f2ee':'#0b1420';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,0,22);ctx.restore()}
+function render(ts){t=ts*.001;prog+=((merged?1:0)-prog)*.075;if(Math.abs((merged?1:0)-prog)<.0005)prog=merged?1:0;const e=ease(prog),da=1-e;
+ ctx.save();ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+ ctx.save();ctx.strokeStyle='rgba(11,20,32,.065)';ctx.lineWidth=1;ctx.setLineDash([3,6]);ctx.beginPath();ctx.ellipse(640,340,540,265,0,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(60,340);ctx.lineTo(1220,340);ctx.moveTo(640,30);ctx.lineTo(640,650);ctx.stroke();ctx.restore();
+ if(da>.01)BEAMS.forEach((b,i)=>{ctx.save();ctx.globalAlpha=da;ctx.beginPath();ctx.moveTo(b.p0.x,b.p0.y);ctx.quadraticCurveTo(b.p1.x,b.p1.y,b.p2.x,b.p2.y);ctx.strokeStyle='rgba(171,125,44,.11)';ctx.lineWidth=14;ctx.lineCap='round';ctx.stroke();ctx.beginPath();ctx.moveTo(b.p0.x,b.p0.y);ctx.quadraticCurveTo(b.p1.x,b.p1.y,b.p2.x,b.p2.y);ctx.strokeStyle='rgba(171,125,44,.62)';ctx.lineWidth=1.4;ctx.setLineDash([4,6]);ctx.lineDashOffset=-t*16+i*10;ctx.stroke();ctx.restore();curved(b.q,b.p0,b.p1,b.p2,i===0?-12:18,da)});
+ if(e>.01){ctx.save();ctx.globalAlpha=e;[62,82,112,129,146,190,207,224].forEach((r,i)=>{ctx.beginPath();ctx.arc(640,340,r,0,7);ctx.strokeStyle=i<2?'rgba(154,138,47,.2)':i<5?'rgba(42,127,168,.16)':'rgba(47,107,79,.16)';ctx.lineWidth=.85;ctx.setLineDash([2,5]);ctx.stroke()});core(640,340,44,'TRANSCEND','merged',e);
+  ctx.font='600 13px Inter,sans-serif';ctx.fillStyle='#0b1420';ctx.textAlign='left';ctx.fillText('Goals, commitments and partners, together',60,618);ctx.font='italic 400 13px "DM Serif Display",Georgia,serif';ctx.fillStyle='#5b626d';ctx.fillText('Inner rings: 2030 biodiversity goals · Middle rings: partners · Outer rings: climate NDC',60,638);ctx.restore()}
+ P.forEach(p=>{if(da<.01)return;ctx.save();ctx.globalAlpha=da;
+  if(p.bands)p.bands.forEach(b=>{ctx.beginPath();ctx.arc(p.cx,p.cy,b.r,0,7);ctx.strokeStyle='rgba(11,20,32,.09)';ctx.lineWidth=.9;ctx.stroke()});else[0,1,2].forEach(i=>{ctx.beginPath();ctx.arc(p.cx,p.cy,p.core+22+i*23,0,7);ctx.strokeStyle='rgba(11,20,32,.08)';ctx.lineWidth=.9;ctx.stroke()});
+  core(p.cx,p.cy,p.core,p.coreLabel,p.coreSub,da);const lx=p.cx+p.lab.x,ly=p.cy+p.lab.y;ctx.textAlign=p.align;ctx.textBaseline='alphabetic';ctx.font='700 9.5px "Space Mono",monospace';ctx.fillStyle='#ab7d2c';ctx.fillText(p.kicker,lx,ly-18);ctx.font='400 17.5px "DM Serif Display",Georgia,serif';ctx.fillStyle='#0b1420';ctx.fillText(p.title,lx,ly);ctx.font='500 11px Inter,sans-serif';ctx.fillStyle='#5b626d';ctx.fillText(p.subtitle,lx,ly+16);ctx.font='400 10px "Space Mono",monospace';ctx.fillStyle='#2E3A44';ctx.fillText(p.metric,lx,ly+32);ctx.restore()});
+ pr.forEach((q,i)=>{const br=Math.sin(t*1.4+i*.13)*1.2,bx=lerp(q.hx,q.sx,e),by=lerp(q.hy,q.sy,e),a=lerp(q.ha,q.sa,e),dx=Math.cos(a-Math.PI/2),dy=Math.sin(a-Math.PI/2);q.x=bx+dx*br;q.y=by+dy*br;q.a=a;
+  const al=filt==='all'||q.pid===filt?1:.16,hv=hover&&hover.type==='prism'&&hover.d===q;prism(q.x,q.y,a,q.color,hv?q.size*1.38:q.size,al,hv)});
+ PROBES.forEach(p=>{const k=t*p.sp+p.ph;p.x=p.bx+Math.cos(k)*p.rx;p.y=p.by+Math.sin(k)*p.ry;sat(p.x,p.y,Math.sin(k)*.25-.35,p.label,hover&&hover.type==='probe'&&hover.d===p)});
+ ctx.restore();requestAnimationFrame(render)}
+function lc(cx,cy){const r=canvas.getBoundingClientRect();return{x:(cx-r.left)/r.width*W,y:(cy-r.top)/r.height*H}}
+function info(f){iK.textContent=f.kicker;iT.textContent=f.title;iM.textContent=f.metric;iD.textContent=f.desc}
+const iK=document.getElementById('iK'),iT=document.getElementById('iT'),iM=document.getElementById('iM'),iD=document.getElementById('iD');
+function move(cx,cy){const pt=lc(cx,cy);let f=null;
+ for(const p of PROBES){if(Math.hypot(pt.x-p.x,pt.y-p.y)<24){f={type:'probe',d:p,kicker:p.kicker,title:p.label,metric:p.metric,desc:p.desc};break}}
+ if(!f){let m=13;for(const q of pr){const d=Math.hypot(pt.x-q.x,pt.y-q.y);if(d<m){m=d;f={type:'prism',d:q,kicker:q.kicker,title:q.label,metric:q.unit,desc:q.cite}}}}
+ if(!f&&prog<.5)for(const p of P){if(Math.hypot(pt.x-p.cx,pt.y-p.cy)<=p.core+6){f={type:'core',d:p,kicker:p.kicker,title:p.title,metric:p.metric,desc:p.desc};break}}
+ if(!f&&prog<.5)for(const b of BEAMS){const mx=.25*b.p0.x+.5*b.p1.x+.25*b.p2.x,my=.25*b.p0.y+.5*b.p1.y+.25*b.p2.y;if(Math.hypot(pt.x-mx,pt.y-my)<42){f={type:'beam',d:b,kicker:'HOW THE PIECES CONNECT',title:b.q,metric:'Reading across the circles',desc:b.c};break}}
+ hover=f;if(f){info(f);canvas.style.cursor='pointer';tip.innerHTML='<div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div>';tip.children[0].textContent=f.kicker;tip.children[1].textContent=f.title;tip.children[2].textContent=f.metric;tip.children[3].textContent=f.desc;tip.classList.add('visible');
+  const rc=tip.getBoundingClientRect();let tx=cx+16,ty=cy+16;if(tx+rc.width>innerWidth-12)tx=cx-rc.width-16;if(ty+rc.height>innerHeight-12)ty=cy-rc.height-16;tip.style.left=tx+'px';tip.style.top=ty+'px'}else{canvas.style.cursor='crosshair';tip.classList.remove('visible')}}
+canvas.addEventListener('mousemove',e=>move(e.clientX,e.clientY));canvas.addEventListener('mouseleave',()=>{hover=null;tip.classList.remove('visible')});
+canvas.addEventListener('touchstart',e=>{if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+btn.addEventListener('click',()=>{merged=!merged;btn.classList.toggle('is-active',merged);btn.setAttribute('aria-pressed',String(merged));btn.innerHTML=merged?'<span>↺ Split apart</span>':'<span>✦ Merge into one landscape</span>';
+ cap.textContent=(merged?'One merged landscape':'Three separate circles')+' · 182 shapes';
+ document.getElementById('modeNote').innerHTML=merged?'<b>Merged view.</b> All 182 shapes now orbit one core. Inner rings are the 2030 biodiversity goals, middle rings are the partners and outer rings are the climate NDC. Hover to see which is which, then press the button again to split them.':'<b>Separate view.</b> The left circle counts the organisations named on public project pages. The right circle shows what the Philippines’ updated NDC asks for. The bottom circle shows the two 30% goals of the Kunming-Montreal framework. Press <b>Merge</b> to put them in one picture.'});
+pills.forEach(p=>p.addEventListener('click',()=>{pills.forEach(x=>x.classList.remove('active'));p.classList.add('active');filt=p.dataset.f}));
+requestAnimationFrame(render);
+})();
+
+(function(){
+const AUD=[
+ {id:'community',name:'Community member',
+  en:'TRANSCEND is a project of the Philippine government and Germany. Conservation International and other organisations are carrying it out with them. It looks at the forest, the rivers and the sea as one connected system, from the mountain top down to the reef, so that farms, fishing grounds and homes are better protected from storms and floods. It works through your local government and community groups, so we would like to hear from you early.',
+  fil:'Ang TRANSCEND ay proyekto ng gobyerno ng Pilipinas at ng Germany. Katuwang nila ang Conservation International at iba pang organisasyon sa pagpapatupad nito. Tinitingnan nito ang gubat, ilog at dagat bilang iisang sistema, mula bundok hanggang bahura, para mas protektado ang mga sakahan, pangisdaan at tahanan sa bagyo at baha. Sa LGU at sa mga samahan sa komunidad ito dumadaan, kaya gusto naming marinig ang inyong saloobin sa simula pa lang.',
+  skip:'Leave out terms like “ecosystem-based adaptation”, “NDC” and “nature-positive”. Do not promise projects, jobs or funds for a particular barangay unless the project team has confirmed them.',
+  aen:'What changes have you noticed in the forest, the river or the sea over the last ten years?',
+  afil:'Anong mga pagbabago ang napansin ninyo sa gubat, ilog o dagat sa nakalipas na sampung taon?',
+  next:'Offer a short ridge-to-reef session (module M1) and record who attended, by sex, with consent.'},
+ {id:'lgu',name:'LGU officer',
+  en:'TRANSCEND is a Philippines–Germany project that runs through 2029, supported by Germany’s International Climate Initiative and carried out with the Climate Change Commission and DENR. For LGUs it offers technical support to understand climate and biodiversity risk, to line up local plans with national strategies such as the National Adaptation Plan, and to get ready for climate finance. It works in three landscapes: Southern Luzon, Western Visayas and Northern Mindanao.',
+  fil:'Ang TRANSCEND ay proyekto ng Pilipinas at Germany na tatakbo hanggang 2029, sa suporta ng International Climate Initiative ng Germany at katuwang ang Climate Change Commission at DENR. Para sa mga LGU, nag-aalok ito ng teknikal na tulong para maunawaan ang panganib sa klima at biodiversity, maiayon ang mga lokal na plano sa mga pambansang estratehiya gaya ng National Adaptation Plan, at makapaghanda para sa climate finance. Tatlong landscape ang sakop nito: Southern Luzon, Western Visayas at Northern Mindanao.',
+  skip:'Skip the funding mechanics unless they ask. Do not suggest the project can fund an LGU budget directly. The public sources describe technical support and planning help.',
+  aen:'Which of your plans (CLUP, LCCAP, forest or coastal plans) are due for review in the next two years?',
+  afil:'Alin sa inyong mga plano (CLUP, LCCAP, plano sa gubat o sa baybayin) ang nakatakdang repasuhin sa susunod na dalawang taon?',
+  next:'Send a one-page overview and the note on Provincial Climate Risk Diagnostics, and propose a short meeting with the planning and environment offices.'},
+ {id:'partner',name:'Partner or NGO',
+  en:'TRANSCEND is a €32.7 million project funded by IKI and carried out by a consortium of GIZ, Conservation International Philippines, Rare, UN-Habitat and UNIDO, with the Climate Change Commission and DENR as government partners. CI leads the land-based work, while Rare and the Foundation for the Philippine Environment lead marine and fisheries. The aim is to turn the NDC, the National Adaptation Plan and the biodiversity commitments into local action, and to let results from the sites inform national policy.',
+  fil:'Ang TRANSCEND ay proyektong nagkakahalaga ng €32.7 milyon, pinondohan ng IKI at isinasagawa ng consortium ng GIZ, Conservation International Philippines, Rare, UN-Habitat at UNIDO, katuwang ang Climate Change Commission at DENR. Pinangungunahan ng CI ang gawain sa lupa, at ang Rare at Foundation for the Philippine Environment naman ang sa karagatan at pangisdaan. Layunin nitong gawing aksyon sa mga lokalidad ang NDC, ang National Adaptation Plan at ang mga pangako sa biodiversity, at maging batayan ng pambansang patakaran ang mga resulta mula sa mga lugar ng proyekto.',
+  skip:'Do not present it as a Conservation International project alone. Credit each partner for the part it leads, and do not speak for another partner’s work.',
+  aen:'Where do your programmes overlap with ours, and what would you like to share or learn from the sites?',
+  afil:'Saan nagtatagpo ang inyong mga programa at ang amin, at ano ang gusto ninyong ibahagi o matutunan mula sa mga lugar ng proyekto?',
+  next:'Add them to the stakeholder list, share the public items in the repository and agree on one joint communication moment.'},
+ {id:'media',name:'Journalist',
+  en:'TRANSCEND, short for Transformative Actions for Climate and Ecological Protection and Development, is a Philippines–Germany initiative funded with €32.7 million (about US$36.8 million) through 2029. It works with national agencies, local governments, Indigenous peoples and communities in Southern Luzon, Western Visayas and Northern Mindanao. In 2026 it moved from planning into action, and LGUs have started to line up their development plans with national strategies. A story worth following is how one town plans for the mountains and the coast together.',
+  fil:'Ang TRANSCEND, o Transformative Actions for Climate and Ecological Protection and Development, ay inisyatiba ng Pilipinas at Germany na may pondong €32.7 milyon (humigit-kumulang US$36.8 milyon) hanggang 2029. Katuwang nito ang mga pambansang ahensya, mga lokal na pamahalaan, mga katutubo at mga komunidad sa Southern Luzon, Western Visayas at Northern Mindanao. Noong 2026, lumipat ito mula sa pagpaplano tungo sa aktwal na pagkilos, at sinisimulan na ng mga LGU na iayon ang kanilang mga plano sa pambansang estratehiya. Isang kuwentong dapat sundan ay kung paano nagpaplano ang isang bayan para sa kabundukan at baybayin nang sabay.',
+  skip:'Do not quote results or hectares until the project team has cleared them. Use the figures from the public announcement and say where they come from.',
+  aen:'What would help your readers most: a site visit, a spokesperson, or a plain-language explainer?',
+  afil:'Ano ang pinakakatulong sa inyong mga mambabasa: pagbisita sa site, isang tagapagsalita, o isang simpleng paliwanag?',
+  next:'Send the fact sheet and press kit, name a spokesperson, and offer a field visit only with the community’s consent.'}];
+let a='community',l='en';
+const $=s=>document.querySelector(s);
+$('#audTabs').innerHTML=AUD.map(x=>`<button class="ztab" role="tab" data-a="${x.id}" style="--c:#002147" aria-selected="false"><i></i>${x.name}</button>`).join('');
+function draw(){const x=AUD.find(q=>q.id===a);
+ document.querySelectorAll('#audTabs .ztab').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===a));
+ const words=(l==='en'?x.en:x.fil).split(/\s+/).length;
+ $('#say').innerHTML=`<p class="k">What I would say · ${x.name} · ${l==='en'?'English':'Filipino'}</p><p class="s">${l==='en'?x.en:x.fil}</p><div class="meta">About ${Math.round(words/2.6)} seconds when read aloud at a conversational pace.</div>`;
+ $('#coach').innerHTML=`<div class="c"><b>${l==='en'?'Ask them':'Itanong sa kanila'}</b><p>${l==='en'?x.aen:x.afil}</p></div><div class="c no"><b>Leave out</b><p>${x.skip}</p></div><div class="c"><b>Next step</b><p>${x.next}</p></div>`}
+document.querySelectorAll('#audTabs .ztab').forEach(b=>b.addEventListener('click',()=>{a=b.dataset.a;draw()}));
+document.querySelectorAll('#intro .lang button').forEach(b=>b.addEventListener('click',()=>{l=b.dataset.l;document.querySelectorAll('#intro .lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+draw();
+})();
+</script></body></html>
